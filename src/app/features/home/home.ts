@@ -1,12 +1,12 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { SubmitIdeaComponent, IdeaFormValue } from './submit-idea/submit-idea';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [SubmitIdeaComponent],
+  imports: [SubmitIdeaComponent, RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.sass',
 })

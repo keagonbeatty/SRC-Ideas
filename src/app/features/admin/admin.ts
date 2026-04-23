@@ -1,24 +1,17 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
-import { AuthService } from '../../core/services/auth.service';
 import { AdminService, AdminSpaceDto, AdminFaDto } from '../../core/services/admin.service';
 
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule],
   templateUrl: './admin.html',
   styleUrl: './admin.sass',
 })
 export class AdminComponent implements OnInit {
-  private fb      = inject(FormBuilder);
-  private admin   = inject(AdminService);
-  private auth    = inject(AuthService);
-  private router  = inject(Router);
-
-  user     = this.auth.getUser();
-  initials = this.auth.initials;
+  private fb    = inject(FormBuilder);
+  private admin = inject(AdminService);
 
   // ── Spaces state ────────────────────────────────────────────────────────────
 
@@ -54,11 +47,6 @@ export class AdminComponent implements OnInit {
     this.loadAll();
   }
 
-  logout(): void {
-    this.auth.logout();
-    this.router.navigate(['/login']);
-  }
-
   // ── Spaces CRUD ──────────────────────────────────────────────────────────────
 
   openAddSpace(): void {
@@ -91,9 +79,8 @@ export class AdminComponent implements OnInit {
   saveSpace(): void {
     if (this.spaceForm.invalid) { this.spaceForm.markAllAsTouched(); return; }
 
-    const name  = this.spaceForm.getRawValue().name;
-    const faIds = [...this.selectedFaIds()];
-
+    const name    = this.spaceForm.getRawValue().name;
+    const faIds   = [...this.selectedFaIds()];
     const editing = this.editingSpace();
 
     const req = editing
@@ -129,8 +116,8 @@ export class AdminComponent implements OnInit {
   saveFa(): void {
     if (this.faForm.invalid) { this.faForm.markAllAsTouched(); return; }
 
-    const name     = this.faForm.getRawValue().name;
-    const editing  = this.editingFa();
+    const name    = this.faForm.getRawValue().name;
+    const editing = this.editingFa();
 
     const req = editing
       ? this.admin.updateFunctionalArea(editing.id, name)

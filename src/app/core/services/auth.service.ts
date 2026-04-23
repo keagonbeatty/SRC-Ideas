@@ -33,7 +33,7 @@ export class AuthService {
   }
 
   isAdmin(): boolean {
-    return this.getUser()?.roles.includes('Admin') ?? false;
+    return this.getUser()?.roles?.includes('Admin') ?? false;
   }
 
   get initials(): string {
