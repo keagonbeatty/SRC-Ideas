@@ -8,5 +8,5 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.sass'
 })
 export class App {
-  protected readonly title = signal('client');
+  protected readonly title = signal('SRC Ideas');
 }

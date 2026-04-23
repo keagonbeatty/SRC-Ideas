@@ -1,0 +1,358 @@
+@use '../../../styles/tokens' as *
+
+:host
+  display: block
+
+.page
+  min-height: 100vh
+  background: $bg
+  display: flex
+  flex-direction: column
+
+// ── Navigation ──────────────────────────────────────────────────────────────
+
+.nav
+  position: sticky
+  top: 0
+  z-index: 100
+  background: rgba(8, 8, 24, 0.85)
+  backdrop-filter: blur(16px)
+  border-bottom: 1px solid $border
+
+.nav-inner
+  max-width: 1200px
+  margin: 0 auto
+  padding: 0 2rem
+  height: 60px
+  display: flex
+  align-items: center
+  gap: 2rem
+
+.nav-brand
+  display: flex
+  align-items: center
+  gap: 0.625rem
+  text-decoration: none
+  flex-shrink: 0
+
+.nav-brand-icon
+  width: 32px
+  height: 32px
+  background: linear-gradient(135deg, $accent, $accent-sec)
+  border-radius: 9px
+  display: flex
+  align-items: center
+  justify-content: center
+  color: white
+
+  svg
+    width: 16px
+    height: 16px
+
+.nav-brand-name
+  font-size: 1rem
+  font-weight: 700
+  color: $text
+  letter-spacing: 0.01em
+
+.nav-links
+  display: flex
+  align-items: center
+  gap: 0.25rem
+  flex: 1
+
+.nav-link
+  padding: 0.4rem 0.875rem
+  border-radius: 8px
+  font-size: 0.875rem
+  font-weight: 500
+  color: $text-subtle
+  text-decoration: none
+  transition: color 0.15s, background 0.15s
+
+  &:hover
+    color: $text-muted
+    background: rgba(255, 255, 255, 0.05)
+
+  &--active
+    color: $text
+    background: rgba(99, 102, 241, 0.12)
+
+.nav-user
+  position: relative
+  flex-shrink: 0
+
+.user-menu-btn
+  display: flex
+  align-items: center
+  gap: 0.5rem
+  background: $surface
+  border: 1px solid $border
+  border-radius: 10px
+  padding: 0.375rem 0.75rem 0.375rem 0.375rem
+  color: $text
+  cursor: pointer
+  font-family: inherit
+  transition: background 0.15s, border-color 0.15s
+
+  &:hover
+    background: rgba(255, 255, 255, 0.07)
+    border-color: rgba(255, 255, 255, 0.13)
+
+.avatar
+  width: 28px
+  height: 28px
+  border-radius: 8px
+  background: linear-gradient(135deg, $accent, $accent-sec)
+  display: flex
+  align-items: center
+  justify-content: center
+  font-size: 0.7rem
+  font-weight: 700
+  color: white
+  letter-spacing: 0.02em
+
+.user-name
+  font-size: 0.85rem
+  font-weight: 500
+
+.chevron
+  width: 14px
+  height: 14px
+  color: $text-subtle
+  transition: transform 0.2s
+
+  &--open
+    transform: rotate(180deg)
+
+.user-dropdown
+  position: absolute
+  top: calc(100% + 8px)
+  right: 0
+  min-width: 200px
+  background: #12122a
+  border: 1px solid $border
+  border-radius: 12px
+  padding: 0.5rem
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5)
+
+.user-dropdown-info
+  padding: 0.5rem 0.75rem 0.75rem
+  display: flex
+  flex-direction: column
+  gap: 0.2rem
+
+.user-dropdown-name
+  font-size: 0.875rem
+  font-weight: 600
+  color: $text
+
+.user-dropdown-email
+  font-size: 0.775rem
+  color: $text-subtle
+
+.user-dropdown-divider
+  height: 1px
+  background: $border
+  margin: 0.25rem 0
+
+.user-dropdown-item
+  width: 100%
+  display: flex
+  align-items: center
+  gap: 0.5rem
+  padding: 0.5rem 0.75rem
+  border-radius: 8px
+  border: none
+  background: none
+  font-family: inherit
+  font-size: 0.875rem
+  color: $text-muted
+  cursor: pointer
+  transition: background 0.15s, color 0.15s
+
+  svg
+    width: 15px
+    height: 15px
+
+  &:hover
+    background: rgba(255, 255, 255, 0.06)
+
+  &--danger
+    color: #f87171
+
+    &:hover
+      background: rgba(239, 68, 68, 0.1)
+      color: #fca5a5
+
+// ── Main ────────────────────────────────────────────────────────────────────
+
+.main
+  flex: 1
+  padding: 2.5rem 2rem
+
+.container
+  max-width: 1200px
+  margin: 0 auto
+
+// ── Welcome banner ───────────────────────────────────────────────────────────
+
+.welcome
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 1.5rem
+  margin-bottom: 2rem
+
+.welcome-title
+  font-size: 1.75rem
+  font-weight: 700
+  color: $text
+  margin: 0 0 0.375rem
+  letter-spacing: -0.025em
+
+.welcome-sub
+  font-size: 0.925rem
+  color: $text-subtle
+  margin: 0
+
+// ── Submit button ────────────────────────────────────────────────────────────
+
+.btn-submit
+  display: inline-flex
+  align-items: center
+  gap: 0.5rem
+  padding: 0.65rem 1.25rem
+  background: linear-gradient(135deg, $accent, $accent-sec)
+  border: none
+  border-radius: 10px
+  color: white
+  font-size: 0.9rem
+  font-weight: 600
+  cursor: pointer
+  font-family: inherit
+  white-space: nowrap
+  transition: opacity 0.2s, box-shadow 0.2s, transform 0.1s
+
+  svg
+    width: 16px
+    height: 16px
+
+  &:hover
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4)
+
+  &:active
+    transform: scale(0.97)
+
+  &--outline
+    background: transparent
+    border: 1px solid rgba(99, 102, 241, 0.4)
+    color: $accent
+
+    &:hover
+      background: rgba(99, 102, 241, 0.08)
+      box-shadow: none
+
+// ── Stats ────────────────────────────────────────────────────────────────────
+
+.stats
+  display: grid
+  grid-template-columns: repeat(4, 1fr)
+  gap: 1rem
+  margin-bottom: 2rem
+
+  @media (max-width: 768px)
+    grid-template-columns: repeat(2, 1fr)
+
+.stat-card
+  background: $surface
+  border: 1px solid $border
+  border-radius: 14px
+  padding: 1.25rem 1.5rem
+  display: flex
+  flex-direction: column
+  gap: 0.3rem
+
+.stat-value
+  font-size: 2rem
+  font-weight: 700
+  color: $text
+  letter-spacing: -0.03em
+
+.stat-label
+  font-size: 0.825rem
+  color: $text-subtle
+
+// ── Filter bar ───────────────────────────────────────────────────────────────
+
+.filter-bar
+  display: flex
+  align-items: center
+  gap: 1rem
+  margin-bottom: 1.5rem
+
+.filter-tabs
+  display: flex
+  gap: 0.25rem
+  background: $surface
+  border: 1px solid $border
+  border-radius: 10px
+  padding: 0.25rem
+
+.filter-tab
+  padding: 0.4rem 1rem
+  border-radius: 7px
+  border: none
+  background: none
+  font-family: inherit
+  font-size: 0.85rem
+  font-weight: 500
+  color: $text-subtle
+  cursor: pointer
+  transition: background 0.15s, color 0.15s
+
+  &:hover
+    color: $text-muted
+
+  &--active
+    background: rgba(99, 102, 241, 0.15)
+    color: $accent
+
+// ── Empty state ──────────────────────────────────────────────────────────────
+
+.empty-state
+  display: flex
+  flex-direction: column
+  align-items: center
+  justify-content: center
+  gap: 1rem
+  padding: 5rem 2rem
+  text-align: center
+
+.empty-icon
+  width: 72px
+  height: 72px
+  background: $surface
+  border: 1px solid $border
+  border-radius: 20px
+  display: flex
+  align-items: center
+  justify-content: center
+  color: $text-subtle
+
+  svg
+    width: 36px
+    height: 36px
+
+.empty-title
+  font-size: 1.25rem
+  font-weight: 600
+  color: $text
+  margin: 0
+
+.empty-body
+  font-size: 0.9rem
+  color: $text-subtle
+  max-width: 400px
+  margin: 0
+  line-height: 1.6

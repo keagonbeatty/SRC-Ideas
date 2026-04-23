@@ -1,0 +1,112 @@
+<div class="auth-page">
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <div class="card">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </div>
+      <span class="brand-name">SRC Ideas</span>
+    </div>
+
+    <h1 class="title">Welcome back</h1>
+    <p class="subtitle">Sign in to share and vote on improvement ideas</p>
+
+    <button class="btn-azure" type="button" (click)="onAzureLogin()">
+      <svg width="20" height="20" viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="1"  y="1"  width="9" height="9" fill="#f25022"/>
+        <rect x="11" y="1"  width="9" height="9" fill="#7fba00"/>
+        <rect x="1"  y="11" width="9" height="9" fill="#00a4ef"/>
+        <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
+      </svg>
+      Continue with Microsoft
+    </button>
+
+    <div class="divider"><span>or sign in with email</span></div>
+
+    <form [formGroup]="form" (ngSubmit)="onLogin()" novalidate>
+
+      <div class="field" [class.field--error]="emailError">
+        <label class="field-label" for="email">Email address</label>
+        <input
+          id="email"
+          class="field-input"
+          type="email"
+          formControlName="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+        />
+        @if (emailError) {
+          <span class="field-error" role="alert">{{ emailError }}</span>
+        }
+      </div>
+
+      <div class="field" [class.field--error]="passwordError">
+        <div class="field-label-row">
+          <label class="field-label" for="password">Password</label>
+          <a routerLink="/forgot-password" class="field-link">Forgot password?</a>
+        </div>
+        <div class="field-input-wrap">
+          <input
+            id="password"
+            class="field-input"
+            [type]="showPassword() ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="••••••••"
+            autocomplete="current-password"
+          />
+          <button
+            type="button"
+            class="field-toggle"
+            (click)="showPassword.set(!showPassword())"
+            [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+          >
+            @if (showPassword()) {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            } @else {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            }
+          </button>
+        </div>
+        @if (passwordError) {
+          <span class="field-error" role="alert">{{ passwordError }}</span>
+        }
+      </div>
+
+      <label class="remember">
+        <input type="checkbox" class="remember-input" formControlName="rememberMe" />
+        <span class="remember-box" aria-hidden="true">
+          <svg viewBox="0 0 12 10" fill="none">
+            <path d="M1.5 5l3 3 6-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="remember-label">Remember me for 30 days</span>
+      </label>
+
+      @if (serverError()) {
+        <p class="server-error" role="alert">{{ serverError() }}</p>
+      }
+
+      <button type="submit" class="btn-primary" [disabled]="loading()">
+        @if (loading()) { Signing in… } @else { Sign in }
+      </button>
+
+    </form>
+
+    <p class="footer-text">
+      Don't have an account?
+      <a routerLink="/register" class="footer-link">Create one</a>
+    </p>
+  </div>
+</div>

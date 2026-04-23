@@ -1,0 +1,155 @@
+<div class="auth-page">
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <div class="card">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </div>
+      <span class="brand-name">SRC Ideas</span>
+    </div>
+
+    <h1 class="title">Create an account</h1>
+    <p class="subtitle">Join your team and start sharing improvement ideas</p>
+
+    <button class="btn-azure" type="button">
+      <svg width="20" height="20" viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="1"  y="1"  width="9" height="9" fill="#f25022"/>
+        <rect x="11" y="1"  width="9" height="9" fill="#7fba00"/>
+        <rect x="1"  y="11" width="9" height="9" fill="#00a4ef"/>
+        <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
+      </svg>
+      Sign up with Microsoft
+    </button>
+
+    <div class="divider"><span>or register with email</span></div>
+
+    <form [formGroup]="form" (ngSubmit)="onRegister()" novalidate>
+
+      <div class="field" [class.field--error]="nameError">
+        <label class="field-label" for="fullName">Full name</label>
+        <input
+          id="fullName"
+          class="field-input"
+          type="text"
+          formControlName="fullName"
+          placeholder="Jane Smith"
+          autocomplete="name"
+        />
+        @if (nameError) {
+          <span class="field-error" role="alert">{{ nameError }}</span>
+        }
+      </div>
+
+      <div class="field" [class.field--error]="emailError">
+        <label class="field-label" for="email">Email address</label>
+        <input
+          id="email"
+          class="field-input"
+          type="email"
+          formControlName="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+        />
+        @if (emailError) {
+          <span class="field-error" role="alert">{{ emailError }}</span>
+        }
+      </div>
+
+      <div class="field" [class.field--error]="passwordError">
+        <label class="field-label" for="password">Password</label>
+        <div class="field-input-wrap">
+          <input
+            id="password"
+            class="field-input"
+            [type]="showPassword() ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Min. 8 characters"
+            autocomplete="new-password"
+          />
+          <button
+            type="button"
+            class="field-toggle"
+            (click)="showPassword.set(!showPassword())"
+            [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+          >
+            @if (showPassword()) {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            } @else {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            }
+          </button>
+        </div>
+        @if (passwordError) {
+          <span class="field-error" role="alert">{{ passwordError }}</span>
+        }
+        @if (form.controls.password.value) {
+          <div class="strength">
+            <div class="strength-bars">
+              @for (i of [1, 2, 3, 4]; track i) {
+                <div class="strength-bar" [class.strength-bar--active]="passwordStrength() >= i" [attr.data-level]="passwordStrength()"></div>
+              }
+            </div>
+            @if (strengthLabel()) {
+              <span class="strength-label" [attr.data-level]="passwordStrength()">{{ strengthLabel() }}</span>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="field" [class.field--error]="confirmError">
+        <label class="field-label" for="confirmPassword">Confirm password</label>
+        <div class="field-input-wrap">
+          <input
+            id="confirmPassword"
+            class="field-input"
+            [type]="showConfirm() ? 'text' : 'password'"
+            formControlName="confirmPassword"
+            placeholder="••••••••"
+            autocomplete="new-password"
+          />
+          <button
+            type="button"
+            class="field-toggle"
+            (click)="showConfirm.set(!showConfirm())"
+            [attr.aria-label]="showConfirm() ? 'Hide password' : 'Show password'"
+          >
+            @if (showConfirm()) {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            } @else {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            }
+          </button>
+        </div>
+        @if (confirmError) {
+          <span class="field-error" role="alert">{{ confirmError }}</span>
+        }
+      </div>
+
+      <button type="submit" class="btn-primary">Create account</button>
+
+    </form>
+
+    <p class="footer-text">
+      Already have an account?
+      <a routerLink="/login" class="footer-link">Sign in</a>
+    </p>
+  </div>
+</div>

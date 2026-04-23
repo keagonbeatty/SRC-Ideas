@@ -1,0 +1,129 @@
+<div class="page">
+
+  <!-- ── Top navigation ─────────────────────────────────────────────── -->
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <div class="nav-brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <span class="nav-brand-name">SRC Ideas</span>
+      </div>
+
+      <nav class="nav-links">
+        <a class="nav-link nav-link--active" href="#">Ideas</a>
+        <a class="nav-link" href="#">My Submissions</a>
+        <a class="nav-link" href="#">Leaderboard</a>
+      </nav>
+
+      <div class="nav-user">
+        <button class="user-menu-btn" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()">
+          <span class="avatar">{{ initials }}</span>
+          <span class="user-name">{{ user?.firstName }} {{ user?.lastName }}</span>
+          <svg class="chevron" [class.chevron--open]="menuOpen()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+
+        @if (menuOpen()) {
+          <div class="user-dropdown">
+            <div class="user-dropdown-info">
+              <span class="user-dropdown-name">{{ user?.firstName }} {{ user?.lastName }}</span>
+              <span class="user-dropdown-email">{{ user?.email }}</span>
+            </div>
+            <div class="user-dropdown-divider"></div>
+            <button class="user-dropdown-item user-dropdown-item--danger" (click)="logout()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+              Sign out
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Main content ────────────────────────────────────────────────── -->
+  <main class="main">
+    <div class="container">
+
+      <!-- Welcome -->
+      <div class="welcome">
+        <div>
+          <h1 class="welcome-title">Good to see you, {{ user?.firstName }}.</h1>
+          <p class="welcome-sub">Browse ideas, cast your votes, and share what you think would make us better.</p>
+        </div>
+        <button class="btn-submit" (click)="ideaModalOpen.set(true)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Submit an Idea
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-value">0</span>
+          <span class="stat-label">Total Ideas</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">0</span>
+          <span class="stat-label">Under Review</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">0</span>
+          <span class="stat-label">Implemented</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">0</span>
+          <span class="stat-label">My Submissions</span>
+        </div>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="filter-bar">
+        <div class="filter-tabs">
+          <button class="filter-tab filter-tab--active">All</button>
+          <button class="filter-tab">Trending</button>
+          <button class="filter-tab">New</button>
+          <button class="filter-tab">Implemented</button>
+        </div>
+      </div>
+
+      <!-- Empty state -->
+      <div class="empty-state">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+          </svg>
+        </div>
+        <h2 class="empty-title">No ideas yet</h2>
+        <p class="empty-body">Be the first to submit a continuous improvement idea for the product management team.</p>
+        <button class="btn-submit btn-submit--outline" (click)="ideaModalOpen.set(true)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Submit the first idea
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+</div>
+
+<app-submit-idea
+  [isOpen]="ideaModalOpen()"
+  (closed)="ideaModalOpen.set(false)"
+  (submitted)="onIdeaSubmitted($event)"
+/>
