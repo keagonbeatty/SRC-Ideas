@@ -3,21 +3,8 @@
   <header class="nav">
     <div class="nav-inner">
       <div class="nav-brand">
-        <div class="nav-brand-icon">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <circle cx="12" cy="12" r="10" />
-            <line x1="12" y1="8" x2="12" y2="12" />
-            <line x1="12" y1="16" x2="12.01" y2="16" />
-          </svg>
-        </div>
-        <span class="nav-brand-name">SRC Ideas</span>
+        <img class="nav-brand-logo" src="SRC-Logo_New-Brown_PNG_Logo_No_Text.png" alt="SRC logo" />
+        <span class="nav-brand-name">Ideas</span>
       </div>
 
       <nav class="nav-links">
@@ -120,41 +107,51 @@
         </button>
       </div>
 
-      <!-- Stats -->
-      <div class="stats">
-        <div class="stat-card">
-          <span class="stat-value">{{ totalIdeas() }}</span>
-          <span class="stat-label">Total Ideas</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value">{{ underReviewCount() }}</span>
-          <span class="stat-label">Under Review</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value">{{ implementedCount() }}</span>
-          <span class="stat-label">Implemented</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value">{{ mySubmissionsCount() }}</span>
-          <span class="stat-label">My Submissions</span>
-        </div>
-      </div>
-
-      <!-- Filter bar -->
+      <!-- Filters -->
       <div class="filter-bar">
-        <div class="filter-tabs">
-          <button class="filter-tab filter-tab--active">All</button>
-          <button class="filter-tab">Trending</button>
-          <button class="filter-tab">New</button>
-          <button class="filter-tab">Implemented</button>
+        <div class="filter-group">
+          <label class="filter-label" for="filter-space">Space</label>
+          <select id="filter-space" class="filter-select" [ngModel]="filterSpace()" (ngModelChange)="filterSpace.set($event)">
+            <option value="">All spaces</option>
+            @for (s of spaces(); track s) {
+              <option [value]="s">{{ s }}</option>
+            }
+          </select>
         </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="filter-fa">Functional Area</label>
+          <select id="filter-fa" class="filter-select" [ngModel]="filterFunctionalArea()" (ngModelChange)="filterFunctionalArea.set($event)">
+            <option value="">All areas</option>
+            @for (fa of functionalAreas(); track fa) {
+              <option [value]="fa">{{ fa }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="filter-time">Timeframe</label>
+          <select id="filter-time" class="filter-select" [ngModel]="filterDays()" (ngModelChange)="filterDays.set(+$event)">
+            @for (tf of timeframes; track tf.days) {
+              <option [value]="tf.days">{{ tf.label }}</option>
+            }
+          </select>
+        </div>
+
+        @if (filterSpace() || filterFunctionalArea() || filterDays() > 0) {
+          <button class="filter-clear" type="button" (click)="filterSpace.set(''); filterFunctionalArea.set(''); filterDays.set(0)">
+            Clear filters
+          </button>
+        }
+
+        <span class="filter-count">{{ filteredIdeas().length }} idea{{ filteredIdeas().length === 1 ? '' : 's' }}</span>
       </div>
 
       @if (loadingIdeas()) {
         <div class="loading-state">Loading ideas…</div>
-      } @else if (ideas().length > 0) {
+      } @else if (filteredIdeas().length > 0) {
         <div class="idea-list">
-          @for (idea of ideas(); track idea.id) {
+          @for (idea of filteredIdeas(); track idea.id) {
             <app-idea-card
               [idea]="idea"
               (vote)="vote($event.ideaId, $event.isUpvote)"

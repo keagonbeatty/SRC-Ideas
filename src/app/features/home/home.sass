@@ -35,25 +35,17 @@
   text-decoration: none
   flex-shrink: 0
 
-.nav-brand-icon
-  width: 32px
+.nav-brand-logo
   height: 32px
-  background: linear-gradient(135deg, $accent, $accent-sec)
-  border-radius: 9px
-  display: flex
-  align-items: center
-  justify-content: center
-  color: white
-
-  svg
-    width: 16px
-    height: 16px
+  width: auto
+  display: block
 
 .nav-brand-name
-  font-size: 1rem
-  font-weight: 700
-  color: $text
-  letter-spacing: 0.01em
+  font-family: 'Bebas Neue', Arial, sans-serif
+  font-size: 32px
+  color: $accent
+  line-height: 1
+  letter-spacing: 0.04em
 
 .nav-links
   display: flex
@@ -253,70 +245,64 @@
       background: rgba(71, 20, 1, 0.08)
       box-shadow: none
 
-// ── Stats ────────────────────────────────────────────────────────────────────
-
-.stats
-  display: grid
-  grid-template-columns: repeat(4, 1fr)
-  gap: 1rem
-  margin-bottom: 2rem
-
-  @media (max-width: 768px)
-    grid-template-columns: repeat(2, 1fr)
-
-.stat-card
-  background: $surface
-  border: 1px solid $border
-  border-radius: 14px
-  padding: 1.25rem 1.5rem
-  display: flex
-  flex-direction: column
-  gap: 0.3rem
-
-.stat-value
-  font-size: 2rem
-  font-weight: 700
-  color: $text
-  letter-spacing: -0.03em
-
-.stat-label
-  font-size: 0.825rem
-  color: $text-subtle
-
 // ── Filter bar ───────────────────────────────────────────────────────────────
 
 .filter-bar
   display: flex
-  align-items: center
+  align-items: flex-end
   gap: 1rem
   margin-bottom: 1.5rem
+  flex-wrap: wrap
 
-.filter-tabs
+.filter-group
   display: flex
-  gap: 0.25rem
-  background: $surface
-  border: 1px solid $border
-  border-radius: 10px
-  padding: 0.25rem
+  flex-direction: column
+  gap: 0.3rem
 
-.filter-tab
-  padding: 0.4rem 1rem
-  border-radius: 7px
-  border: none
+.filter-label
+  font-size: 0.75rem
+  font-weight: 600
+  color: $text-subtle
+  text-transform: uppercase
+  letter-spacing: 0.05em
+
+.filter-select
+  padding: 0.45rem 2rem 0.45rem 0.75rem
+  border: 1px solid $border
+  border-radius: 8px
+  background: $surface url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 0.6rem center
+  appearance: none
+  font-family: inherit
+  font-size: 0.875rem
+  color: $text
+  cursor: pointer
+  transition: border-color 0.15s
+
+  &:focus
+    outline: none
+    border-color: $accent
+
+.filter-clear
+  padding: 0.45rem 0.875rem
+  border: 1px solid $border
+  border-radius: 8px
   background: none
   font-family: inherit
-  font-size: 0.85rem
-  font-weight: 500
+  font-size: 0.8rem
   color: $text-subtle
   cursor: pointer
-  transition: background 0.15s, color 0.15s
+  transition: color 0.15s, border-color 0.15s
+  align-self: flex-end
 
   &:hover
-    color: $text-muted
-
-  &--active
-    background: rgba(71, 20, 1, 0.1)
     color: $accent
+    border-color: $accent
+
+.filter-count
+  font-size: 0.8rem
+  color: $text-subtle
+  align-self: flex-end
+  margin-left: auto
 
 // ── Empty state ──────────────────────────────────────────────────────────────
 

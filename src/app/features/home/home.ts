@@ -1,5 +1,6 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../core/services/auth.service';
 import {
   IdeaService,
@@ -11,10 +12,18 @@ import { SubmitIdeaComponent, IdeaFormValue } from './submit-idea/submit-idea';
 import { IdeaCardComponent } from './idea-card/idea-card';
 import { EmptyStateComponent } from './empty-state/empty-state';
 
+const TIMEFRAMES = [
+  { label: 'All time',    days: 0   },
+  { label: 'Today',       days: 1   },
+  { label: 'This week',   days: 7   },
+  { label: 'This month',  days: 30  },
+  { label: 'This year',   days: 365 },
+] as const;
+
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [SubmitIdeaComponent, IdeaCardComponent, EmptyStateComponent, RouterLink],
+  imports: [SubmitIdeaComponent, IdeaCardComponent, EmptyStateComponent, RouterLink, FormsModule],
   templateUrl: './home.html',
   styleUrl: './home.sass',
 })
@@ -28,13 +37,27 @@ export class HomeComponent implements OnInit {
   menuOpen = signal(false);
   ideaModalOpen = signal(false);
   ideas = signal<IdeaDto[]>([]);
-  totalIdeas = computed(() => this.ideas().length);
-  underReviewCount = computed(() => this.ideas().filter((i) => i.status === 'Under Review').length);
-  implementedCount = computed(() => this.ideas().filter((i) => i.status === 'Implemented').length);
-  mySubmissionsCount = computed(
-    () => this.ideas().filter((i) => i.submittedById === this.user?.userId).length,
-  );
   loadingIdeas = signal(false);
+
+  readonly timeframes = TIMEFRAMES;
+
+  filterSpace = signal('');
+  filterFunctionalArea = signal('');
+  filterDays = signal(0);
+
+  spaces = computed(() => [...new Set(this.ideas().map((i) => i.spaceName))].sort());
+  functionalAreas = computed(() => [...new Set(this.ideas().map((i) => i.functionalAreaName))].sort());
+
+  filteredIdeas = computed(() => {
+    const days = this.filterDays();
+    const cutoff = days > 0 ? new Date(Date.now() - days * 86_400_000) : null;
+    return this.ideas().filter((i) => {
+      if (this.filterSpace() && i.spaceName !== this.filterSpace()) return false;
+      if (this.filterFunctionalArea() && i.functionalAreaName !== this.filterFunctionalArea()) return false;
+      if (cutoff && new Date(i.submittedAt) < cutoff) return false;
+      return true;
+    });
+  });
 
   ngOnInit(): void {
     if (!this.auth.isLoggedIn()) {
