@@ -20,7 +20,7 @@
     border-radius: 50%
     pointer-events: none
     filter: blur(100px)
-    opacity: 0.18
+    opacity: 0.12
 
   .glow-1
     width: 560px
@@ -43,37 +43,29 @@
     border: 1px solid $border
     border-radius: 20px
     padding: 2.5rem
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(99, 102, 241, 0.08)
+    box-shadow: 0 8px 32px rgba(71, 20, 1, 0.1), 0 0 0 1px rgba(71, 20, 1, 0.07)
     position: relative
     z-index: 1
 
   .brand
     display: flex
-    flex-direction: column
-    align-items: center
-    gap: 0.75rem
-    margin-bottom: 1.5rem
-
-  .brand-name
-    font-size: 1.05rem
-    font-weight: 700
-    color: $text
-    letter-spacing: 0.01em
-
-  .brand-icon
-    width: 48px
-    height: 48px
-    background: linear-gradient(135deg, $accent, $accent-sec)
-    border-radius: 14px
-    display: flex
+    flex-direction: row
     align-items: center
     justify-content: center
-    color: white
-    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35)
+    gap: 0.6rem
+    margin-bottom: 1.5rem
 
-    svg
-      width: 22px
-      height: 22px
+  .brand-logo
+    height: 48px
+    width: auto
+    display: block
+
+  .brand-ideas
+    font-family: 'Bebas Neue', Arial, sans-serif
+    font-size: 48px
+    color: $accent
+    line-height: 1
+    letter-spacing: 0.04em
 
   .title
     font-size: 1.625rem
@@ -87,7 +79,99 @@
     font-size: 0.875rem
     color: $text-subtle
     text-align: center
-    margin: 0 0 2rem
+    margin: 0 0 1.5rem
+
+  // Method toggle (segmented control)
+  .method-toggle
+    display: flex
+    position: relative
+    background: rgba(71, 20, 1, 0.06)
+    border: 1px solid rgba(71, 20, 1, 0.12)
+    border-radius: 14px
+    padding: 3px
+    margin-bottom: 1.75rem
+
+  .method-tab
+    flex: 1
+    display: flex
+    align-items: center
+    justify-content: center
+    gap: 0.35rem
+    padding: 0.35rem 0.75rem
+    background: none
+    border: none
+    border-radius: 11px
+    color: $text-subtle
+    font-size: 0.775rem
+    font-weight: 500
+    cursor: pointer
+    font-family: inherit
+    position: relative
+    z-index: 1
+    transition: color 0.25s
+
+    svg
+      width: 13px
+      height: 13px
+      opacity: 0.5
+      transition: opacity 0.25s
+
+    &:hover
+      color: $text-muted
+
+      svg
+        opacity: 0.7
+
+  .method-toggle--email .method-tab:last-child,
+  .method-toggle:not(.method-toggle--email) .method-tab:first-child
+    color: white
+
+    svg
+      opacity: 1
+
+  .method-slider
+    position: absolute
+    top: 3px
+    bottom: 3px
+    left: 3px
+    width: calc(50% - 3px)
+    background: linear-gradient(135deg, $accent 0%, $accent-sec 100%)
+    border-radius: 11px
+    box-shadow: 0 2px 12px rgba(71, 20, 1, 0.35)
+    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1)
+
+  .method-toggle--email .method-slider
+    transform: translateX(100%)
+
+  // Panels wrapper — always sized to the email form
+  .panels-wrapper
+    position: relative
+
+  .method-panel
+    transition: opacity 0.2s
+
+  .method-panel--microsoft
+    position: absolute
+    top: 0
+    left: 0
+    right: 0
+    display: flex
+    flex-direction: column
+    justify-content: center
+    opacity: 0
+    pointer-events: none
+
+    &.method-panel--active
+      opacity: 1
+      pointer-events: auto
+
+  .method-panel--email
+    opacity: 0
+    pointer-events: none
+
+    &.method-panel--active
+      opacity: 1
+      pointer-events: auto
 
   // Azure / Microsoft button
   .btn-azure
@@ -97,10 +181,10 @@
     justify-content: center
     gap: 0.75rem
     padding: 0.75rem 1.5rem
-    background: rgba(255, 255, 255, 0.06)
-    border: 1px solid rgba(255, 255, 255, 0.1)
+    background: rgba(71, 20, 1, 0.05)
+    border: 1px solid rgba(71, 20, 1, 0.15)
     border-radius: 12px
-    color: #e2e8f0
+    color: $text
     font-size: 0.9rem
     font-weight: 500
     cursor: pointer
@@ -109,8 +193,8 @@
     letter-spacing: 0.005em
 
     &:hover
-      background: rgba(255, 255, 255, 0.1)
-      border-color: rgba(255, 255, 255, 0.18)
+      background: rgba(71, 20, 1, 0.09)
+      border-color: rgba(71, 20, 1, 0.25)
 
     &:active
       transform: scale(0.98)
@@ -120,7 +204,7 @@
     align-items: center
     gap: 0.875rem
     margin: 1.5rem 0
-    color: #334155
+    color: $text-subtle
     font-size: 0.775rem
     text-transform: uppercase
     letter-spacing: 0.06em
@@ -129,7 +213,7 @@
       content: ''
       flex: 1
       height: 1px
-      background: rgba(255, 255, 255, 0.07)
+      background: rgba(71, 20, 1, 0.12)
 
   // Form fields
   .field
@@ -143,13 +227,13 @@
 
         &:focus
           border-color: $error
-          box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12)
+          box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12)
 
   .field-label
     display: block
-    font-size: 0.825rem
-    font-weight: 500
-    color: #cbd5e1
+    font-size: 0.875rem
+    font-weight: 600
+    color: $text
     margin-bottom: 0.45rem
 
   .field-label-row
@@ -186,12 +270,12 @@
     -webkit-appearance: none
 
     &::placeholder
-      color: #3f4f63
+      color: $text-subtle
 
     &:focus
       border-color: $accent
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15)
-      background: rgba(255, 255, 255, 0.07)
+      box-shadow: 0 0 0 3px rgba(71, 20, 1, 0.12)
+      background: rgba(225, 199, 176, 0.2)
 
     .field-input-wrap &
       padding-right: 2.75rem
@@ -204,7 +288,7 @@
     background: none
     border: none
     cursor: pointer
-    color: #475569
+    color: $text-subtle
     padding: 0.25rem
     display: flex
     align-items: center
@@ -222,14 +306,14 @@
   .field-error
     display: block
     font-size: 0.775rem
-    color: #f87171
+    color: $error
     margin-top: 0.35rem
 
   .server-error
     font-size: 0.825rem
-    color: #f87171
-    background: rgba(239, 68, 68, 0.1)
-    border: 1px solid rgba(239, 68, 68, 0.2)
+    color: $error
+    background: rgba(192, 57, 43, 0.08)
+    border: 1px solid rgba(192, 57, 43, 0.2)
     border-radius: 8px
     padding: 0.625rem 0.875rem
     margin-bottom: 1rem
@@ -299,13 +383,18 @@
       background: rgba(255, 255, 255, 0)
       transition: background 0.15s
 
-    &:hover
-      box-shadow: 0 6px 24px rgba(99, 102, 241, 0.45)
+    &:disabled
+      opacity: 0.4
+      cursor: not-allowed
+      box-shadow: none
+
+    &:not(:disabled):hover
+      box-shadow: 0 6px 24px rgba(71, 20, 1, 0.4)
 
       &::after
         background: rgba(255, 255, 255, 0.06)
 
-    &:active
+    &:not(:disabled):active
       transform: scale(0.98)
 
   // Footer

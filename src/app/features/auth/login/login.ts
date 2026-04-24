@@ -17,6 +17,7 @@ export class LoginComponent {
   private router  = inject(Router);
   private auth    = inject(AuthService);
 
+  signInMethod = signal<'microsoft' | 'email'>('microsoft');
   showPassword = signal(false);
   loading      = signal(false);
   serverError  = signal('');

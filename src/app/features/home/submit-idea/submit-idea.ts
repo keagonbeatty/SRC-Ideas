@@ -1,6 +1,7 @@
-import { Component, inject, input, OnInit, output, signal } from '@angular/core';
+import { Component, EventEmitter, inject, Input, OnInit, Output, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SpaceService, Space, FunctionalArea } from '../../../core/services/space.service';
+import { CreateIdeaRequest, IdeaService } from '../../../core/services/idea.service';
 
 export interface IdeaFormValue {
   title: string;
@@ -17,32 +18,29 @@ export interface IdeaFormValue {
   styleUrl: './submit-idea.sass',
 })
 export class SubmitIdeaComponent implements OnInit {
-  private fb           = inject(FormBuilder);
+  private fb = inject(FormBuilder);
   private spaceService = inject(SpaceService);
+  private ideaService = inject(IdeaService);
 
-  isOpen    = input<boolean>(false);
-  closed    = output<void>();
-  submitted = output<IdeaFormValue>();
+  @Input() isOpen = false;
+  @Output() closed = new EventEmitter<void>();
+  @Output() submitted = new EventEmitter<IdeaFormValue>();
 
-  loading               = signal(false);
-  spaces                = signal<Space[]>([]);
-  availableFunctionalAreas = signal<FunctionalArea[]>([]);
+  loading = signal(false);
+  submitError = signal<string | null>(null);
+  spaces = signal<Space[]>([]);
+  functionalAreas = signal<FunctionalArea[]>([]);
 
   form = this.fb.nonNullable.group({
-    title:           ['', [Validators.required, Validators.maxLength(100)]],
-    summary:         ['', [Validators.required, Validators.maxLength(500)]],
-    spaceId:         ['', Validators.required],
+    title: ['', [Validators.required, Validators.maxLength(100)]],
+    summary: ['', [Validators.required, Validators.maxLength(500)]],
+    spaceId: ['', Validators.required],
     functionalAreaId: ['', Validators.required],
   });
 
   ngOnInit(): void {
-    this.spaceService.getAll().subscribe(spaces => this.spaces.set(spaces));
-
-    this.form.controls.spaceId.valueChanges.subscribe(spaceId => {
-      const space = this.spaces().find(s => s.id === spaceId);
-      this.availableFunctionalAreas.set(space?.functionalAreas ?? []);
-      this.form.controls.functionalAreaId.reset('');
-    });
+    this.spaceService.getAll().subscribe((s) => this.spaces.set(s));
+    this.spaceService.getFunctionalAreas().subscribe((f) => this.functionalAreas.set(f));
   }
 
   get titleError(): string {
@@ -77,7 +75,7 @@ export class SubmitIdeaComponent implements OnInit {
 
   close(): void {
     this.form.reset();
-    this.availableFunctionalAreas.set([]);
+    this.submitError.set(null);
     this.closed.emit();
   }
 
@@ -94,15 +92,26 @@ export class SubmitIdeaComponent implements OnInit {
     }
 
     const raw = this.form.getRawValue();
-
-    this.submitted.emit({
-      title:            raw.title,
-      summary:          raw.summary,
-      spaceId:          raw.spaceId,
+    const request: CreateIdeaRequest = {
+      title: raw.title,
+      summary: raw.summary,
+      spaceId: raw.spaceId,
       functionalAreaId: raw.functionalAreaId,
-    });
+    };
 
-    this.form.reset();
-    this.availableFunctionalAreas.set([]);
+    this.loading.set(true);
+    this.submitError.set(null);
+
+    this.ideaService.submitIdea(request).subscribe({
+      next: () => {
+        this.submitted.emit(request);
+        this.loading.set(false);
+        this.close();
+      },
+      error: () => {
+        this.submitError.set('Unable to submit idea. Please try again.');
+        this.loading.set(false);
+      },
+    });
   }
 }

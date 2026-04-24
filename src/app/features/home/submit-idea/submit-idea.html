@@ -1,13 +1,19 @@
-@if (isOpen()) {
+@if (isOpen) {
   <div class="modal-backdrop" (click)="onBackdropClick($event)">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-
       <div class="modal-header">
         <div class="modal-title-group">
           <div class="modal-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="5" x2="12" y2="19"/>
-              <line x1="5" y1="12" x2="19" y2="12"/>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
             </svg>
           </div>
           <div>
@@ -16,15 +22,21 @@
           </div>
         </div>
         <button class="modal-close" type="button" aria-label="Close" (click)="close()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         </button>
       </div>
 
       <form class="modal-body" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
-
         <div class="field" [class.field--error]="titleError">
           <label class="field-label" for="idea-title">Title</label>
           <input
@@ -55,10 +67,13 @@
         </div>
 
         <div class="field-row">
-
           <div class="field" [class.field--error]="spaceError">
             <label class="field-label" for="idea-space">Space</label>
-            <select id="idea-space" class="field-input field-input--select" formControlName="spaceId">
+            <select
+              id="idea-space"
+              class="field-input field-input--select"
+              formControlName="spaceId"
+            >
               <option value="" disabled>Select a space</option>
               @for (space of spaces(); track space.id) {
                 <option [value]="space.id">{{ space.name }}</option>
@@ -75,12 +90,9 @@
               id="idea-area"
               class="field-input field-input--select"
               formControlName="functionalAreaId"
-              [attr.disabled]="availableFunctionalAreas().length === 0 ? true : null"
             >
-              <option value="" disabled>
-                {{ availableFunctionalAreas().length === 0 ? 'Select a space first' : 'Select a functional area' }}
-              </option>
-              @for (area of availableFunctionalAreas(); track area.id) {
+              <option value="" disabled>Select a functional area</option>
+              @for (area of functionalAreas(); track area.id) {
                 <option [value]="area.id">{{ area.name }}</option>
               }
             </select>
@@ -88,18 +100,23 @@
               <span class="field-error" role="alert">{{ functionalAreaError }}</span>
             }
           </div>
-
         </div>
+
+        @if (submitError()) {
+          <div class="form-error" role="alert">{{ submitError() }}</div>
+        }
 
         <div class="modal-footer">
           <button type="button" class="btn-cancel" (click)="close()">Cancel</button>
           <button type="submit" class="btn-submit" [disabled]="loading()">
-            @if (loading()) { Submitting… } @else { Submit Idea }
+            @if (loading()) {
+              Submitting…
+            } @else {
+              Submit Idea
+            }
           </button>
         </div>
-
       </form>
-
     </div>
   </div>
 }

@@ -1,0 +1,63 @@
+@if (idea) {
+  <article class="idea-card">
+    <div class="idea-header">
+      <div class="idea-user">
+        <div class="user-avatar">{{ idea.submittedByInitials }}</div>
+        <span class="user-name">{{ idea.submittedByName }}</span>
+      </div>
+      <div class="idea-meta">
+        <span class="idea-status">{{ idea.status }}</span>
+        <span class="idea-date">{{ idea.submittedAt | date:'MMM d yyyy, h:mm a' }}</span>
+      </div>
+    </div>
+
+    <h3 class="idea-title">{{ idea.title }}</h3>
+    <div class="idea-badges">
+      <span class="badge badge-space">{{ idea.spaceName }}</span>
+      <span class="badge badge-functional-area">{{ idea.functionalAreaName }}</span>
+    </div>
+    <p class="idea-summary">{{ idea.summary }}</p>
+
+    <div class="idea-actions">
+      <div class="vote-buttons">
+        <button class="vote-btn vote-up" aria-label="Upvote" type="button" (click)="voteIdea(true)">
+          👍 {{ idea.upvotes }}
+        </button>
+        <button
+          class="vote-btn vote-down"
+          aria-label="Downvote"
+          type="button"
+          (click)="voteIdea(false)"
+        >
+          👎 {{ idea.downvotes }}
+        </button>
+      </div>
+    </div>
+
+    <div class="idea-comments">
+      <h4>Comments ({{ comments.length }})</h4>
+      @for (comment of comments; track comment.id) {
+        <div class="comment">
+          <div class="comment-user">
+            <div class="user-avatar-small">{{ comment.userInitials }}</div>
+            <span class="user-name">{{ comment.userName }}</span>
+            <span class="comment-date">{{ comment.createdAt | date:'MMM d yyyy, h:mm a' }}</span>
+          </div>
+          <p class="comment-content">{{ comment.content }}</p>
+        </div>
+      }
+
+      <form class="comment-form" (ngSubmit)="submitComment()">
+        <input
+          type="text"
+          class="comment-input"
+          placeholder="Add a comment..."
+          [(ngModel)]="commentText"
+          name="commentText"
+          required
+        />
+        <button class="comment-submit" type="submit">Post</button>
+      </form>
+    </div>
+  </article>
+}

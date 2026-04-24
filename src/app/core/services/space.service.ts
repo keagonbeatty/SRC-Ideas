@@ -20,4 +20,8 @@ export class SpaceService {
   getAll(): Observable<Space[]> {
     return this.http.get<Space[]>('http://localhost:5001/api/spaces');
   }
+
+  getFunctionalAreas(): Observable<FunctionalArea[]> {
+    return this.http.get<FunctionalArea[]>('http://localhost:5001/api/functional-areas');
+  }
 }
