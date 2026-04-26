@@ -1,0 +1,292 @@
+@use '../../../styles/tokens' as *
+
+:host
+  display: block
+
+.page
+  min-height: 100vh
+  background: $bg
+  display: flex
+  flex-direction: column
+
+// ── Main ────────────────────────────────────────────────────────────────────
+
+.main
+  flex: 1
+  padding: 2.5rem 2rem
+
+.container
+  max-width: 1200px
+  margin: 0 auto
+
+// ── Welcome banner ───────────────────────────────────────────────────────────
+
+.welcome
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 1.5rem
+  margin-bottom: 2rem
+
+.welcome-title
+  font-size: 1.75rem
+  font-weight: 700
+  color: $text
+  margin: 0 0 0.375rem
+  letter-spacing: -0.025em
+
+.welcome-sub
+  font-size: 0.925rem
+  color: $text-subtle
+  margin: 0
+
+// ── Submit button ────────────────────────────────────────────────────────────
+
+.btn-submit
+  display: inline-flex
+  align-items: center
+  gap: 0.5rem
+  padding: 0.65rem 1.25rem
+  background: linear-gradient(135deg, $accent, $accent-sec)
+  border: none
+  border-radius: 10px
+  color: white
+  font-size: 0.9rem
+  font-weight: 600
+  cursor: pointer
+  font-family: inherit
+  white-space: nowrap
+  transition: opacity 0.2s, box-shadow 0.2s, transform 0.1s
+
+  svg
+    width: 16px
+    height: 16px
+
+  &:hover
+    box-shadow: 0 4px 20px rgba(71, 20, 1, 0.4)
+
+  &:active
+    transform: scale(0.97)
+
+  &--outline
+    background: transparent
+    border: 1px solid rgba(71, 20, 1, 0.35)
+    color: $accent
+
+    &:hover
+      background: rgba(71, 20, 1, 0.08)
+      box-shadow: none
+
+// ── Filter bar ───────────────────────────────────────────────────────────────
+
+.filter-bar
+  display: flex
+  align-items: flex-end
+  gap: 1rem
+  margin-bottom: 1.5rem
+  flex-wrap: wrap
+
+.filter-group
+  display: flex
+  flex-direction: column
+  gap: 0.3rem
+
+.filter-label
+  font-size: 0.75rem
+  font-weight: 600
+  color: $text-subtle
+  text-transform: uppercase
+  letter-spacing: 0.05em
+
+.filter-select
+  padding: 0.45rem 2rem 0.45rem 0.75rem
+  border: 1px solid $border
+  border-radius: 8px
+  background: $surface url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 0.6rem center
+  appearance: none
+  font-family: inherit
+  font-size: 0.875rem
+  color: $text
+  cursor: pointer
+  transition: border-color 0.15s
+
+  &:focus
+    outline: none
+    border-color: $accent
+
+.filter-group--search
+  flex: 1
+  min-width: 200px
+
+.search-input-wrap
+  position: relative
+  display: flex
+  align-items: center
+
+.search-icon
+  position: absolute
+  left: 0.65rem
+  width: 15px
+  height: 15px
+  color: $text-subtle
+  pointer-events: none
+  flex-shrink: 0
+
+.filter-search
+  width: 100%
+  padding: 0.45rem 2rem 0.45rem 2.1rem
+  border: 1px solid $border
+  border-radius: 8px
+  background: $surface
+  font-family: inherit
+  font-size: 0.875rem
+  color: $text
+  transition: border-color 0.15s
+
+  &::placeholder
+    color: $text-subtle
+
+  &:focus
+    outline: none
+    border-color: $accent
+
+.search-clear
+  position: absolute
+  right: 0.5rem
+  display: flex
+  align-items: center
+  justify-content: center
+  width: 18px
+  height: 18px
+  padding: 0
+  background: none
+  border: none
+  color: $text-subtle
+  cursor: pointer
+  border-radius: 4px
+  transition: color 0.15s
+
+  svg
+    width: 12px
+    height: 12px
+
+  &:hover
+    color: $text
+
+.filter-clear
+  padding: 0.45rem 0.875rem
+  border: 1px solid $border
+  border-radius: 8px
+  background: none
+  font-family: inherit
+  font-size: 0.8rem
+  color: $text-subtle
+  cursor: pointer
+  transition: color 0.15s, border-color 0.15s
+  align-self: flex-end
+
+  &:hover
+    color: $accent
+    border-color: $accent
+
+.filter-count
+  font-size: 0.8rem
+  color: $text-subtle
+  align-self: flex-end
+  margin-left: auto
+
+// ── Empty state ──────────────────────────────────────────────────────────────
+
+.empty-state
+  display: flex
+  flex-direction: column
+  align-items: center
+  justify-content: center
+  gap: 1rem
+  padding: 5rem 2rem
+  text-align: center
+
+.empty-icon
+  width: 72px
+  height: 72px
+  background: $surface
+  border: 1px solid $border
+  border-radius: 20px
+  display: flex
+  align-items: center
+  justify-content: center
+  color: $text-subtle
+
+  svg
+    width: 36px
+    height: 36px
+
+.empty-title
+  font-size: 1.25rem
+  font-weight: 600
+  color: $text
+  margin: 0
+
+.empty-body
+  font-size: 0.9rem
+  color: $text-subtle
+  max-width: 400px
+  margin: 0
+  line-height: 1.6
+
+// ── Idea list ────────────────────────────────────────────────────────────────
+
+.idea-list
+  display: flex
+  flex-direction: column
+  gap: 1.5rem
+
+// ── Pagination ───────────────────────────────────────────────────────────────
+
+.pagination
+  display: flex
+  align-items: center
+  justify-content: center
+  gap: 0.375rem
+  margin-top: 2rem
+  padding-bottom: 2rem
+
+.pagination-btn
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  min-width: 36px
+  height: 36px
+  padding: 0 0.5rem
+  border: 1px solid $border
+  border-radius: 8px
+  background: $surface
+  font-family: inherit
+  font-size: 0.875rem
+  font-weight: 500
+  color: $text-muted
+  cursor: pointer
+  transition: background 0.15s, border-color 0.15s, color 0.15s
+
+  svg
+    width: 16px
+    height: 16px
+
+  &:hover:not(:disabled)
+    background: rgba(71, 20, 1, 0.06)
+    border-color: rgba(71, 20, 1, 0.2)
+    color: $text
+
+  &:disabled
+    opacity: 0.35
+    cursor: default
+
+  &--active
+    background: linear-gradient(135deg, $accent, $accent-sec)
+    border-color: transparent
+    color: white
+
+    &:hover
+      background: linear-gradient(135deg, $accent, $accent-sec)
+      opacity: 0.9
+

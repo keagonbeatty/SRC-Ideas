@@ -1,0 +1,132 @@
+<div class="page-header">
+  <h1 class="page-title">Prioritization</h1>
+  <p class="page-sub">Run a session where users vote on the ideas that matter most.</p>
+</div>
+
+<!-- ── Status card ─────────────────────────────────────────────────────────── -->
+<div class="status-card" [class.status-card--active]="active">
+
+  <div class="status-indicator">
+    <span class="status-dot" [class.status-dot--active]="active"></span>
+    <span class="status-label">{{ active ? 'Session Active' : 'No Active Session' }}</span>
+  </div>
+
+  @if (active) {
+    <div class="active-details">
+      <div class="active-title">{{ active.title }}</div>
+      <div class="active-meta">
+        <span class="meta-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          {{ active.votesPerUser }} vote{{ active.votesPerUser === 1 ? '' : 's' }} per user
+        </span>
+        <span class="meta-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Started {{ active.startedAt | date:'M/d/y h:mm a' }}
+        </span>
+        <span class="meta-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          Started by {{ active.startedByName }}
+        </span>
+      </div>
+    </div>
+
+    <button class="btn-end" (click)="end()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+      </svg>
+      End Session
+    </button>
+
+  } @else {
+
+    @if (!formOpen()) {
+      <button class="btn-start" (click)="openForm()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        Start Prioritization
+      </button>
+    }
+
+  }
+
+</div>
+
+<!-- ── Start form ──────────────────────────────────────────────────────────── -->
+@if (formOpen() && !active) {
+  <div class="card form-card">
+    <p class="form-card-title">Configure Session</p>
+
+    <form [formGroup]="form" (ngSubmit)="start()" novalidate>
+      <div class="form-row">
+
+        <div class="field field--grow" [class.field--error]="form.controls.title.touched && form.controls.title.invalid">
+          <label class="field-label" for="p-title">Session Title</label>
+          <input id="p-title" class="field-input" type="text" formControlName="title"
+            placeholder="e.g. Q3 2026 Prioritization" autocomplete="off" />
+          @if (form.controls.title.touched && form.controls.title.invalid) {
+            <span class="field-error">Title is required</span>
+          }
+        </div>
+
+        <div class="field" [class.field--error]="form.controls.votesPerUser.touched && form.controls.votesPerUser.invalid">
+          <label class="field-label" for="p-votes">Votes Per User</label>
+          <input id="p-votes" class="field-input field-input--narrow" type="number" formControlName="votesPerUser" min="1" max="100" />
+          @if (form.controls.votesPerUser.touched && form.controls.votesPerUser.invalid) {
+            <span class="field-error">Between 1 – 100</span>
+          }
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="cancelForm()">Cancel</button>
+        <button type="submit" class="btn-save">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          Start Session
+        </button>
+      </div>
+    </form>
+  </div>
+}
+
+<!-- ── History ─────────────────────────────────────────────────────────────── -->
+@if (history.length > 0) {
+  <div class="card history-card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Past Sessions</h2>
+        <p class="card-sub">{{ history.length }} completed session{{ history.length === 1 ? '' : 's' }}</p>
+      </div>
+    </div>
+
+    <div class="history-header">
+      <span>Title</span>
+      <span>Votes / User</span>
+      <span>Started</span>
+      <span>Duration</span>
+      <span>By</span>
+    </div>
+
+    <ul class="history-list">
+      @for (session of history; track session.id) {
+        <li class="history-row">
+          <span class="history-title">{{ session.title }}</span>
+          <span class="history-votes">{{ session.votesPerUser }}</span>
+          <span class="history-date">{{ session.startedAt | date:'M/d/y' }}</span>
+          <span class="history-duration">{{ duration(session) }}</span>
+          <span class="history-by">{{ session.startedByName }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+}

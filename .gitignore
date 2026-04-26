@@ -1,42 +1,59 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+# ── .NET / C# ────────────────────────────────────────────────────────────────
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
 
-# Compiled output
-/dist
-/tmp
-/out-tsc
-/bazel-out
+# Local secrets — keep appsettings.json, ignore environment overrides
+appsettings.Development.json
+appsettings.Local.json
+*.pfx
+*.p12
 
-# Node
-/node_modules
-npm-debug.log
-yarn-error.log
+# SQLite dev databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
 
-# IDEs and editors
+# NuGet
+*.nupkg
+.nuget/
+
+# ── Angular / Node ───────────────────────────────────────────────────────────
+node_modules/
+dist/
+tmp/
+out-tsc/
+.angular/
+
+# ── System ───────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Environment / secrets ────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── IDEs ─────────────────────────────────────────────────────────────────────
 .idea/
-.project
-.classpath
-.c9/
-*.launch
-.settings/
 *.sublime-workspace
+.history/
 
-# Visual Studio Code
+# VS Code — keep shared settings, ignore personal/machine-specific
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
-.history/*
 
-# Miscellaneous
-/.angular/cache
+# ── Logs / coverage ──────────────────────────────────────────────────────────
+*.log
+coverage/
 .sass-cache/
-/connect.lock
-/coverage
-/libpeerconnection.log
-testem.log
-/typings
-
-# System files
-.DS_Store
-Thumbs.db

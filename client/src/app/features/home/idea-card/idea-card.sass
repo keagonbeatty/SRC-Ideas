@@ -1,0 +1,237 @@
+@use 'sass:color'
+@use '../../../../styles/tokens' as *
+
+.idea-card
+  background: $surface
+  border: 1px solid $border
+  border-radius: 14px
+  padding: 1.125rem 1.25rem
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1)
+
+.idea-header
+  display: flex
+  justify-content: space-between
+  align-items: center
+  margin-bottom: 0.75rem
+
+.idea-user
+  display: flex
+  align-items: center
+  gap: 0.5rem
+
+.user-avatar
+  width: 32px
+  height: 32px
+  background: $accent
+  color: white
+  border-radius: 50%
+  display: flex
+  align-items: center
+  justify-content: center
+  font-weight: 600
+  font-size: 0.75rem
+  flex-shrink: 0
+
+.user-name
+  font-weight: 500
+  color: $text
+  font-size: 0.875rem
+
+.idea-meta
+  display: flex
+  gap: 0.75rem
+  align-items: center
+
+.idea-status
+  background: $accent-sec
+  color: white
+  padding: 0.2rem 0.625rem
+  border-radius: 20px
+  font-size: 0.7rem
+  font-weight: 500
+
+.idea-date
+  font-size: 0.775rem
+  color: $text-subtle
+
+.idea-title
+  font-size: 1.1rem
+  font-weight: 700
+  color: $text
+  margin: 0 0 0.375rem
+  line-height: 1.3
+
+.idea-badges
+  display: flex
+  gap: 0.4rem
+  flex-wrap: wrap
+  margin-bottom: 0.5rem
+
+.badge
+  display: inline-block
+  padding: 0.15rem 0.55rem
+  border-radius: 20px
+  font-size: 0.7rem
+  font-weight: 500
+
+.badge-space
+  background: rgba($accent, 0.12)
+  color: $accent
+
+.badge-functional-area
+  background: rgba($accent-sec, 0.12)
+  color: $accent-sec
+
+.idea-summary
+  color: $text-subtle
+  line-height: 1.55
+  font-size: 0.9rem
+  margin: 0 0 0.875rem
+
+// ── Footer (votes + comment toggle) ─────────────────────────────────────────
+
+.idea-footer
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 0.75rem
+
+.vote-buttons
+  display: flex
+  gap: 0.4rem
+
+.vote-btn
+  background: $bg
+  border: 1px solid $border
+  border-radius: 8px
+  padding: 0.35rem 0.65rem
+  font-size: 0.875rem
+  cursor: pointer
+  transition: all 0.2s
+  font-family: inherit
+
+  &:hover
+    background: $accent
+    color: white
+    border-color: $accent
+
+  &.vote-up
+    color: #10b981
+
+    &.vote-btn--active
+      background: rgba(16, 185, 129, 0.12)
+      border-color: rgba(16, 185, 129, 0.4)
+      color: #059669
+      font-weight: 600
+
+  &.vote-down
+    color: #ef4444
+
+    &.vote-btn--active
+      background: rgba(239, 68, 68, 0.1)
+      border-color: rgba(239, 68, 68, 0.35)
+      color: #dc2626
+      font-weight: 600
+
+.comments-toggle
+  display: inline-flex
+  align-items: center
+  gap: 0.35rem
+  background: none
+  border: none
+  padding: 0.35rem 0.5rem
+  border-radius: 8px
+  font-family: inherit
+  font-size: 0.8rem
+  font-weight: 500
+  color: $text-subtle
+  cursor: pointer
+  transition: background 0.15s, color 0.15s
+
+  svg
+    width: 14px
+    height: 14px
+    flex-shrink: 0
+
+  .chevron
+    transition: transform 0.2s
+
+    &--open
+      transform: rotate(180deg)
+
+  &:hover
+    background: rgba(71, 20, 1, 0.06)
+    color: $text
+
+// ── Comments panel ───────────────────────────────────────────────────────────
+
+.idea-comments
+  border-top: 1px solid $border
+  margin-top: 0.875rem
+  padding-top: 0.875rem
+
+.comment
+  margin-bottom: 0.75rem
+  padding: 0.625rem 0.75rem
+  background: $bg
+  border-radius: 8px
+  border: 1px solid rgba(0, 0, 0, 0.05)
+
+.comment-user
+  display: flex
+  align-items: center
+  gap: 0.4rem
+  margin-bottom: 0.35rem
+
+.user-avatar-small
+  width: 22px
+  height: 22px
+  background: $accent
+  color: white
+  border-radius: 50%
+  display: flex
+  align-items: center
+  justify-content: center
+  font-weight: 600
+  font-size: 0.65rem
+  flex-shrink: 0
+
+.comment-date
+  font-size: 0.72rem
+  color: $text-subtle
+
+.comment-content
+  margin: 0
+  color: $text
+  line-height: 1.5
+  font-size: 0.875rem
+
+.comment-form
+  display: flex
+  gap: 0.5rem
+  margin-top: 0.75rem
+
+.comment-input
+  flex: 1
+  padding: 0.45rem 0.75rem
+  border: 1px solid $border
+  border-radius: 8px
+  font-size: 0.875rem
+  font-family: inherit
+
+  &:focus
+    outline: none
+    border-color: $accent
+
+.comment-submit
+  background: $accent
+  color: white
+  border: none
+  border-radius: 8px
+  padding: 0.45rem 1rem
+  font-size: 0.875rem
+  font-family: inherit
+  cursor: pointer
+
+  &:hover
+    background: color.adjust($accent, $lightness: -10%)

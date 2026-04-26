@@ -1,0 +1,152 @@
+<div class="page">
+  <app-nav />
+
+  <!-- ── Main content ────────────────────────────────────────────────── -->
+  <main class="main">
+    <div class="container">
+      <!-- Welcome -->
+      <div class="welcome">
+        <div>
+          <h1 class="welcome-title">Good to see you, {{ user?.firstName }}.</h1>
+          <p class="welcome-sub">
+            Browse ideas, cast your votes, and share what you think would make us better.
+          </p>
+        </div>
+        <button class="btn-submit" (click)="openSubmitModal()">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          Submit an Idea
+        </button>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-bar">
+        <div class="filter-group filter-group--search">
+          <label class="filter-label" for="filter-search">Search</label>
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              id="filter-search"
+              type="text"
+              class="filter-search"
+              placeholder="Search titles and descriptions…"
+              [ngModel]="filterSearch()"
+              (ngModelChange)="filterSearch.set($event)"
+            />
+            @if (filterSearch()) {
+              <button class="search-clear" type="button" aria-label="Clear search" (click)="filterSearch.set('')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="filter-space">Space</label>
+          <select id="filter-space" class="filter-select" [ngModel]="filterSpace()" (ngModelChange)="filterSpace.set($event)">
+            <option value="">All spaces</option>
+            @for (s of spaces(); track s) {
+              <option [value]="s">{{ s }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="filter-fa">Functional Area</label>
+          <select id="filter-fa" class="filter-select" [ngModel]="filterFunctionalArea()" (ngModelChange)="filterFunctionalArea.set($event)">
+            <option value="">All areas</option>
+            @for (fa of functionalAreas(); track fa) {
+              <option [value]="fa">{{ fa }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="filter-time">Timeframe</label>
+          <select id="filter-time" class="filter-select" [ngModel]="filterDays()" (ngModelChange)="filterDays.set(+$event)">
+            @for (tf of timeframes; track tf.days) {
+              <option [value]="tf.days">{{ tf.label }}</option>
+            }
+          </select>
+        </div>
+
+        @if (filterSearch() || filterSpace() || filterFunctionalArea() || filterDays() > 0) {
+          <button class="filter-clear" type="button" (click)="filterSearch.set(''); filterSpace.set(''); filterFunctionalArea.set(''); filterDays.set(0)">
+            Clear filters
+          </button>
+        }
+
+        <span class="filter-count">{{ filteredIdeas().length }} idea{{ filteredIdeas().length === 1 ? '' : 's' }}</span>
+      </div>
+
+      @if (loadingIdeas()) {
+        <div class="loading-state">Loading ideas…</div>
+      } @else if (filteredIdeas().length > 0) {
+        <div class="idea-list">
+          @for (idea of pagedIdeas(); track idea.id) {
+            <app-idea-card
+              [idea]="idea"
+              (vote)="vote($event.ideaId, $event.isUpvote)"
+              (comment)="addComment($event.ideaId, $event.content)"
+            ></app-idea-card>
+          }
+        </div>
+
+        @if (totalPages() > 1) {
+          <div class="pagination">
+            <button
+              class="pagination-btn"
+              [disabled]="currentPage() === 1"
+              (click)="setPage(currentPage() - 1)"
+              aria-label="Previous page"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+            </button>
+
+            @for (page of pageNumbers(); track page) {
+              <button
+                class="pagination-btn"
+                [class.pagination-btn--active]="currentPage() === page"
+                (click)="setPage(page)"
+              >{{ page }}</button>
+            }
+
+            <button
+              class="pagination-btn"
+              [disabled]="currentPage() === totalPages()"
+              (click)="setPage(currentPage() + 1)"
+              aria-label="Next page"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
+          </div>
+        }
+      } @else {
+        <app-empty-state (openModal)="openSubmitModal()"></app-empty-state>
+      }
+    </div>
+  </main>
+</div>
+
+<app-submit-idea
+  [isOpen]="ideaModalOpen()"
+  (closed)="closeSubmitModal()"
+  (submitted)="onIdeaSubmitted($event)"
+/>

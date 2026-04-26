@@ -1,0 +1,74 @@
+<header class="nav">
+  <div class="nav-inner">
+
+    <div class="nav-brand">
+      <img class="nav-brand-logo" src="SRC-Logo_New-Brown_PNG_Logo_No_Text.png" alt="SRC logo" />
+      <span class="nav-brand-name">Ideas</span>
+    </div>
+
+    <nav class="nav-links">
+      <a class="nav-link" routerLink="/home" routerLinkActive="nav-link--active">Ideas</a>
+      <a class="nav-link" href="#">My Submissions</a>
+      <a class="nav-link" href="#">Leaderboard</a>
+    </nav>
+
+    <div class="nav-user">
+      <button
+        class="user-menu-btn"
+        (click)="menuOpen.set(!menuOpen())"
+        [attr.aria-expanded]="menuOpen()"
+      >
+        <span class="avatar">{{ initials }}</span>
+        <span class="user-name">{{ user?.firstName }} {{ user?.lastName }}</span>
+        <svg
+          class="chevron"
+          [class.chevron--open]="menuOpen()"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </button>
+
+      @if (menuOpen()) {
+        <div class="user-dropdown">
+          <div class="user-dropdown-info">
+            <span class="user-dropdown-name">{{ user?.firstName }} {{ user?.lastName }}</span>
+            <span class="user-dropdown-email">{{ user?.email }}</span>
+          </div>
+          @if (isAdmin) {
+            <div class="user-dropdown-divider"></div>
+            <a class="user-dropdown-item" routerLink="/settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+              Settings
+            </a>
+          }
+          <div class="user-dropdown-divider"></div>
+          <button class="user-dropdown-item user-dropdown-item--danger" (click)="logout()">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            Sign out
+          </button>
+        </div>
+      }
+    </div>
+
+  </div>
+</header>

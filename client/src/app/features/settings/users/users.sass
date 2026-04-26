@@ -1,0 +1,338 @@
+@use '../../../../styles/tokens' as *
+@use '../settings-content' as *
++page-content
+
+// ── Table header ─────────────────────────────────────────────────────────────
+
+.table-header
+  display: grid
+  grid-template-columns: 1.5fr 1fr 100px 110px 72px
+  gap: 0.75rem
+  padding: 0.5rem 1.125rem
+  margin-top: 0.75rem
+  border-top: 1px solid $border
+
+.table-header span
+  font-size: 0.7rem
+  font-weight: 700
+  color: $text-subtle
+  text-transform: uppercase
+  letter-spacing: 0.07em
+
+.col-actions
+  text-align: right
+
+// ── Row layout ───────────────────────────────────────────────────────────────
+
+.item-row
+  display: grid
+  grid-template-columns: 1.5fr 1fr 100px 110px 72px
+  align-items: center
+  gap: 0.75rem
+  padding: 0.625rem 1.125rem
+  border-bottom: 1px solid $border
+  transition: background 0.15s
+
+  &:last-child
+    border-bottom: none
+
+  &:hover
+    background: rgba(71, 20, 1, 0.02)
+
+  &--active
+    background: rgba(71, 20, 1, 0.04)
+
+// ── User cell ────────────────────────────────────────────────────────────────
+
+.user-cell
+  display: flex
+  align-items: center
+  gap: 0.75rem
+  min-width: 0
+
+.user-avatar
+  width: 36px
+  height: 36px
+  min-width: 36px
+  border-radius: 10px
+  background: linear-gradient(135deg, $accent, $accent-sec)
+  color: #f5ede2
+  font-size: 0.7rem
+  font-weight: 700
+  display: flex
+  align-items: center
+  justify-content: center
+  letter-spacing: 0.04em
+  box-shadow: 0 2px 6px rgba(71, 20, 1, 0.2)
+
+  &--self
+    outline: 2px solid $accent
+    outline-offset: 2px
+
+.user-details
+  display: flex
+  flex-direction: column
+  gap: 0.125rem
+  min-width: 0
+
+.user-name
+  font-size: 0.875rem
+  font-weight: 600
+  color: $text
+  display: flex
+  align-items: center
+  gap: 0.4rem
+
+.you-tag
+  font-size: 0.625rem
+  font-weight: 700
+  text-transform: uppercase
+  letter-spacing: 0.06em
+  color: $accent
+  background: rgba(71, 20, 1, 0.08)
+  border: 1px solid rgba(71, 20, 1, 0.18)
+  border-radius: 4px
+  padding: 0.05rem 0.35rem
+  line-height: 1.4
+
+.user-email
+  font-size: 0.775rem
+  color: $text-subtle
+  white-space: nowrap
+  overflow: hidden
+  text-overflow: ellipsis
+
+// ── Role badge ───────────────────────────────────────────────────────────────
+
+.role-badge
+  display: inline-flex
+  align-items: center
+  gap: 0.3rem
+  padding: 0.25rem 0.6rem
+  border-radius: 6px
+  font-size: 0.72rem
+  font-weight: 600
+  background: rgba(71, 20, 1, 0.06)
+  color: $text-subtle
+  border: 1px solid rgba(71, 20, 1, 0.12)
+
+  svg
+    width: 11px
+    height: 11px
+    display: none
+
+  &--admin
+    background: rgba(71, 20, 1, 0.1)
+    color: $accent
+    border-color: rgba(71, 20, 1, 0.22)
+
+    svg
+      display: block
+
+// ── Division / Position cell ─────────────────────────────────────────────────
+
+.user-meta
+  display: flex
+  flex-direction: column
+  gap: 0.1rem
+  min-width: 0
+
+.meta-primary
+  font-size: 0.825rem
+  font-weight: 500
+  color: $text
+  white-space: nowrap
+  overflow: hidden
+  text-overflow: ellipsis
+
+.meta-secondary
+  font-size: 0.75rem
+  color: $text-subtle
+  white-space: nowrap
+  overflow: hidden
+  text-overflow: ellipsis
+
+.meta-empty
+  font-size: 0.8rem
+  color: $text-subtle
+  opacity: 0.4
+
+// ── Voter / Weight flags ─────────────────────────────────────────────────────
+
+.user-flags
+  display: flex
+  align-items: center
+  gap: 0.35rem
+
+.flag-badge
+  font-size: 0.68rem
+  font-weight: 600
+  padding: 0.2rem 0.45rem
+  border-radius: 5px
+  background: rgba(71, 20, 1, 0.06)
+  color: $text-subtle
+  border: 1px solid rgba(71, 20, 1, 0.12)
+
+  &--on
+    background: rgba(16, 185, 129, 0.1)
+    color: #047857
+    border-color: rgba(16, 185, 129, 0.25)
+
+.weight-badge
+  font-size: 0.72rem
+  font-weight: 700
+  color: $text-muted
+  background: rgba(71, 20, 1, 0.06)
+  border: 1px solid rgba(71, 20, 1, 0.12)
+  border-radius: 5px
+  padding: 0.2rem 0.4rem
+
+.champion-badge
+  display: inline-flex
+  align-items: center
+  gap: 0.25rem
+  font-size: 0.68rem
+  font-weight: 700
+  color: #b45309
+  background: rgba(180, 83, 9, 0.1)
+  border: 1px solid rgba(180, 83, 9, 0.25)
+  border-radius: 5px
+  padding: 0.2rem 0.45rem
+
+  svg
+    width: 11px
+    height: 11px
+
+// ── Form grid ────────────────────────────────────────────────────────────────
+
+.form-grid
+  display: grid
+  grid-template-columns: 1fr 1fr
+  gap: 0 0.875rem
+
+.field--inline
+  margin-bottom: 0.875rem
+
+// ── Toggle ───────────────────────────────────────────────────────────────────
+
+.toggle-label
+  display: flex
+  align-items: center
+  gap: 0.625rem
+  cursor: pointer
+  user-select: none
+
+.toggle-input
+  position: absolute
+  opacity: 0
+  width: 0
+  height: 0
+
+.toggle-track
+  width: 36px
+  min-width: 36px
+  height: 20px
+  background: rgba(71, 20, 1, 0.15)
+  border-radius: 10px
+  position: relative
+  transition: background 0.2s
+
+  .toggle-input:checked + &
+    background: $accent
+
+.toggle-thumb
+  position: absolute
+  top: 2px
+  left: 2px
+  width: 16px
+  height: 16px
+  border-radius: 50%
+  background: white
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2)
+  transition: transform 0.2s
+
+  .toggle-input:checked ~ .toggle-track &
+    transform: translateX(16px)
+
+.toggle-text
+  font-size: 0.825rem
+  color: $text-muted
+
+// ── Form section override ────────────────────────────────────────────────────
+
+.form-section-header
+  display: flex
+  align-items: center
+  margin-bottom: 1rem
+
+.form-section-who
+  display: flex
+  align-items: center
+  gap: 0.75rem
+
+.form-avatar
+  width: 38px
+  height: 38px
+  min-width: 38px
+  border-radius: 10px
+  background: linear-gradient(135deg, $accent, $accent-sec)
+  color: #f5ede2
+  font-size: 0.72rem
+  font-weight: 700
+  display: flex
+  align-items: center
+  justify-content: center
+  letter-spacing: 0.04em
+  box-shadow: 0 2px 6px rgba(71, 20, 1, 0.2)
+
+.form-section-title
+  font-size: 0.75rem
+  font-weight: 600
+  color: $accent
+  text-transform: uppercase
+  letter-spacing: 0.06em
+  margin: 0 0 0.1rem
+
+.form-section-sub
+  font-size: 0.85rem
+  font-weight: 600
+  color: $text
+  margin: 0
+
+// ── Action buttons ───────────────────────────────────────────────────────────
+
+.item-actions
+  display: flex
+  justify-content: flex-end
+  gap: 0.25rem
+
+.action-btn
+  width: 30px
+  height: 30px
+  display: flex
+  align-items: center
+  justify-content: center
+  background: none
+  border: 1px solid $border
+  border-radius: 7px
+  color: $text-subtle
+  cursor: pointer
+  transition: color 0.15s, background 0.15s, border-color 0.15s
+
+  svg
+    width: 13px
+    height: 13px
+
+  &:hover:not(:disabled)
+    color: $text
+    background: rgba(71, 20, 1, 0.06)
+    border-color: rgba(71, 20, 1, 0.2)
+
+  &--danger:hover:not(:disabled)
+    color: $error
+    background: rgba(192, 57, 43, 0.08)
+    border-color: rgba(192, 57, 43, 0.25)
+
+  &:disabled
+    opacity: 0.3
+    cursor: not-allowed

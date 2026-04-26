@@ -1,0 +1,215 @@
+@use '../../../../styles/tokens' as *
+@use '../settings-content' as *
++page-content
+
+// ── Status card ───────────────────────────────────────────────────────────────
+
+.status-card
+  background: $surface
+  border: 1px solid $border
+  border-radius: 14px
+  padding: 1.5rem
+  display: flex
+  align-items: center
+  gap: 1.5rem
+  flex-wrap: wrap
+  margin-bottom: 1.25rem
+  transition: border-color 0.2s, box-shadow 0.2s
+
+  &--active
+    border-color: rgba(16, 185, 129, 0.35)
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.08)
+
+// ── Status indicator ──────────────────────────────────────────────────────────
+
+.status-indicator
+  display: flex
+  align-items: center
+  gap: 0.625rem
+  flex-shrink: 0
+
+.status-dot
+  width: 12px
+  height: 12px
+  min-width: 12px
+  border-radius: 50%
+  background: rgba(71, 20, 1, 0.2)
+  transition: background 0.2s
+
+  &--active
+    background: #10b981
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25)
+    animation: pulse 2s infinite
+
+@keyframes pulse
+  0%, 100%
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25)
+  50%
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.1)
+
+.status-label
+  font-size: 0.925rem
+  font-weight: 700
+  color: $text
+
+// ── Active session details ────────────────────────────────────────────────────
+
+.active-details
+  flex: 1
+  min-width: 0
+
+.active-title
+  font-size: 1.05rem
+  font-weight: 700
+  color: $text
+  margin-bottom: 0.5rem
+
+.active-meta
+  display: flex
+  flex-wrap: wrap
+  gap: 0.5rem
+
+.meta-chip
+  display: inline-flex
+  align-items: center
+  gap: 0.3rem
+  font-size: 0.775rem
+  color: $text-subtle
+  background: rgba(71, 20, 1, 0.05)
+  border: 1px solid rgba(71, 20, 1, 0.1)
+  border-radius: 6px
+  padding: 0.2rem 0.55rem
+
+  svg
+    width: 12px
+    height: 12px
+    flex-shrink: 0
+
+// ── Buttons ───────────────────────────────────────────────────────────────────
+
+.btn-start
+  display: inline-flex
+  align-items: center
+  gap: 0.5rem
+  padding: 0.6rem 1.25rem
+  background: linear-gradient(135deg, $accent, $accent-sec)
+  border: none
+  border-radius: 10px
+  color: #f5ede2
+  font-size: 0.875rem
+  font-weight: 600
+  font-family: inherit
+  cursor: pointer
+  white-space: nowrap
+  transition: box-shadow 0.2s, transform 0.1s
+  margin-left: auto
+
+  svg
+    width: 14px
+    height: 14px
+
+  &:hover
+    box-shadow: 0 4px 18px rgba(71, 20, 1, 0.35)
+
+  &:active
+    transform: scale(0.97)
+
+.btn-end
+  display: inline-flex
+  align-items: center
+  gap: 0.5rem
+  padding: 0.6rem 1.25rem
+  background: rgba(192, 57, 43, 0.1)
+  border: 1px solid rgba(192, 57, 43, 0.3)
+  border-radius: 10px
+  color: $error
+  font-size: 0.875rem
+  font-weight: 600
+  font-family: inherit
+  cursor: pointer
+  white-space: nowrap
+  transition: background 0.15s, box-shadow 0.2s
+  margin-left: auto
+
+  svg
+    width: 14px
+    height: 14px
+
+  &:hover
+    background: rgba(192, 57, 43, 0.16)
+    box-shadow: 0 3px 12px rgba(192, 57, 43, 0.2)
+
+// ── Form card ─────────────────────────────────────────────────────────────────
+
+.form-card
+  margin-bottom: 1.25rem
+  padding: 1.25rem
+
+.form-card-title
+  font-size: 0.75rem
+  font-weight: 600
+  color: $accent
+  text-transform: uppercase
+  letter-spacing: 0.06em
+  margin: 0 0 1rem
+
+.form-row
+  display: flex
+  gap: 0.875rem
+  align-items: flex-start
+
+.field--grow
+  flex: 1
+
+.field-input--narrow
+  width: 90px
+
+// ── History card ──────────────────────────────────────────────────────────────
+
+.history-card
+  margin-top: 0
+
+.history-header
+  display: grid
+  grid-template-columns: 1fr 90px 90px 80px 1fr
+  gap: 0.75rem
+  padding: 0.5rem 1.125rem
+  margin-top: 0.75rem
+  border-top: 1px solid $border
+  font-size: 0.7rem
+  font-weight: 700
+  color: $text-subtle
+  text-transform: uppercase
+  letter-spacing: 0.07em
+
+.history-list
+  list-style: none
+  margin: 0
+  padding: 0
+
+.history-row
+  display: grid
+  grid-template-columns: 1fr 90px 90px 80px 1fr
+  gap: 0.75rem
+  align-items: center
+  padding: 0.65rem 1.125rem
+  border-bottom: 1px solid $border
+  transition: background 0.15s
+
+  &:last-child
+    border-bottom: none
+
+  &:hover
+    background: rgba(71, 20, 1, 0.02)
+
+.history-title
+  font-size: 0.875rem
+  font-weight: 600
+  color: $text
+
+.history-votes,
+.history-date,
+.history-duration,
+.history-by
+  font-size: 0.825rem
+  color: $text-subtle

@@ -1,0 +1,188 @@
+<div class="page-header">
+  <h1 class="page-title">User Maintenance</h1>
+  <p class="page-sub">Manage users and role assignments.</p>
+</div>
+
+<div class="card">
+
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">All Users</h2>
+      <p class="card-sub">{{ users().length }} user{{ users().length === 1 ? '' : 's' }} registered</p>
+    </div>
+  </div>
+
+  @if (formMode() === 'edit') {
+    <div class="form-section">
+      <div class="form-section-header">
+        <div class="form-section-who">
+          <div class="form-avatar">{{ getInitials(editing()!) }}</div>
+          <div>
+            <p class="form-section-title">Edit Role</p>
+            <p class="form-section-sub">{{ editing()?.firstName }} {{ editing()?.lastName }}</p>
+          </div>
+        </div>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+        <div class="form-grid">
+
+          <div class="field" [class.field--error]="form.controls.role.touched && form.controls.role.invalid">
+            <label class="field-label" for="user-role">Role</label>
+            <select id="user-role" class="field-input" formControlName="role">
+              @for (r of roles; track r) {
+                <option [value]="r">{{ r }}</option>
+              }
+            </select>
+            @if (form.controls.role.touched && form.controls.role.invalid) {
+              <span class="field-error">Role is required</span>
+            }
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="user-division">Division</label>
+            <select id="user-division" class="field-input" formControlName="divisionId">
+              <option [value]="null">— None —</option>
+              @for (d of divisions(); track d.id) {
+                <option [value]="d.id">{{ d.name }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="user-position">Position</label>
+            <input id="user-position" class="field-input" type="text" formControlName="position" placeholder="e.g. Press Operator" autocomplete="off" />
+          </div>
+
+          <div class="field" [class.field--error]="form.controls.weight.touched && form.controls.weight.invalid">
+            <label class="field-label" for="user-weight">Vote Weight</label>
+            <input id="user-weight" class="field-input" type="number" formControlName="weight" min="1" />
+            @if (form.controls.weight.touched && form.controls.weight.invalid) {
+              <span class="field-error">Must be at least 1</span>
+            }
+          </div>
+
+        </div>
+
+        <div class="field field--inline">
+          <label class="toggle-label">
+            <input type="checkbox" class="toggle-input" formControlName="voter" />
+            <span class="toggle-track">
+              <span class="toggle-thumb"></span>
+            </span>
+            <span class="toggle-text">Voter — this user can cast votes</span>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" (click)="cancel()">Cancel</button>
+          <button type="submit" class="btn-save">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <div class="table-header">
+    <span class="col-user">User</span>
+    <span class="col-meta">Division / Position</span>
+    <span class="col-flags">Voter · Weight</span>
+    <span class="col-role">Role</span>
+    <span class="col-actions"></span>
+  </div>
+
+  <ul class="item-list">
+    @for (user of users(); track user.id) {
+      <li class="item-row" [class.item-row--active]="editing()?.id === user.id">
+
+        <div class="col-user user-cell">
+          <div class="user-avatar" [class.user-avatar--self]="user.id === currentUserId">
+            {{ getInitials(user) }}
+          </div>
+          <div class="user-details">
+            <span class="user-name">
+              {{ user.firstName }} {{ user.lastName }}
+              @if (user.id === currentUserId) {
+                <span class="you-tag">you</span>
+              }
+            </span>
+            <span class="user-email">{{ user.email }}</span>
+          </div>
+        </div>
+
+        <div class="col-meta user-meta">
+          @if (user.divisionName) {
+            <span class="meta-primary">{{ user.divisionName }}</span>
+          }
+          @if (user.position) {
+            <span class="meta-secondary">{{ user.position }}</span>
+          }
+          @if (!user.divisionName && !user.position) {
+            <span class="meta-empty">—</span>
+          }
+        </div>
+
+        <div class="col-flags user-flags">
+          <span class="flag-badge" [class.flag-badge--on]="user.voter" [title]="user.voter ? 'Voter' : 'Non-voter'">
+            {{ user.voter ? 'Voter' : 'No vote' }}
+          </span>
+          <span class="weight-badge" [title]="'Vote weight: ' + user.weight">×{{ user.weight }}</span>
+          @if (user.championCount > 0) {
+            <span class="champion-badge" [title]="user.championCount + ' champion assignment' + (user.championCount === 1 ? '' : 's')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                <path d="M4 22h16"/>
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+              </svg>
+              {{ user.championCount }}
+            </span>
+          }
+        </div>
+
+        <div class="col-role">
+          <span class="role-badge" [class.role-badge--admin]="user.role === 'Admin'">
+            @if (user.role === 'Admin') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            }
+            {{ user.role }}
+          </span>
+        </div>
+
+        <div class="col-actions item-actions">
+          <button
+            class="action-btn"
+            title="Edit role"
+            [disabled]="user.id === currentUserId"
+            (click)="openEdit(user)"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+          </button>
+          <button
+            class="action-btn action-btn--danger"
+            title="Delete user"
+            [disabled]="user.id === currentUserId"
+            (click)="delete(user.id)"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+              <path d="M10 11v6M14 11v6"/>
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+            </svg>
+          </button>
+        </div>
+
+      </li>
+    } @empty {
+      <li class="list-empty">No users found.</li>
+    }
+  </ul>
+
+</div>
