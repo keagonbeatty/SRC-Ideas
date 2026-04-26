@@ -1,0 +1,129 @@
+<div class="page">
+  <app-nav />
+
+  <main class="main">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Current Work</h1>
+          <p class="page-sub">Open items in <strong>{{ space }}</strong></p>
+        </div>
+        <div class="jira-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11.975 1.747 6.018 7.704a.87.87 0 0 0 0 1.228l2.56 2.56a.87.87 0 0 0 1.228 0l2.17-2.17a.87.87 0 0 1 1.228 0l4.576 4.576a.87.87 0 0 0 1.228-1.228L13.2 7.094a.87.87 0 0 0-1.228 0l-2.17 2.17a.87.87 0 0 1-1.228 0L6.018 6.708a.29.29 0 0 1 0-.41l5.957-5.957a.29.29 0 0 1 .41 0l6.512 6.512a.87.87 0 0 0 1.228-1.228L13.613 0a.87.87 0 0 0-1.228 0l-.41.41Z"/>
+            <path d="m12.025 22.253 5.957-5.957a.87.87 0 0 0 0-1.228l-2.56-2.56a.87.87 0 0 0-1.228 0l-2.17 2.17a.87.87 0 0 1-1.228 0L6.22 10.102a.87.87 0 0 0-1.228 1.228l5.808 5.808a.87.87 0 0 0 1.228 0l2.17-2.17a.87.87 0 0 1 1.228 0l2.556 2.557a.29.29 0 0 1 0 .41l-5.957 5.957a.29.29 0 0 1-.41 0l-6.512-6.512a.87.87 0 0 0-1.228 1.228l6.512 6.512a.87.87 0 0 0 1.228 0l.41-.41Z"/>
+          </svg>
+          Jira — mock data
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-bar">
+        <div class="filter-row">
+          <button
+            class="filter-pill"
+            [class.filter-pill--active]="activeStatus() === 'All'"
+            (click)="activeStatus.set('All')"
+          >
+            All <span class="pill-count">{{ epics().length }}</span>
+          </button>
+          @for (status of allStatuses; track status) {
+            <button
+              class="filter-pill"
+              [class.filter-pill--active]="activeStatus() === status"
+              (click)="activeStatus.set(status)"
+            >
+              <span class="status-dot" [attr.data-status]="status"></span>
+              {{ status }}
+              <span class="pill-count">{{ countFor(status) }}</span>
+            </button>
+          }
+        </div>
+
+        <div class="filter-secondary">
+          <div class="filter-group">
+            <label class="filter-label" for="filter-fa">Functional Area</label>
+            <select
+              id="filter-fa"
+              class="filter-select"
+              [ngModel]="activeFunctionalArea()"
+              (ngModelChange)="activeFunctionalArea.set($event)"
+            >
+              <option value="">All areas</option>
+              @for (fa of allFunctionalAreas; track fa) {
+                <option [value]="fa">{{ fa }}</option>
+              }
+            </select>
+          </div>
+
+          @if (activeFunctionalArea()) {
+            <button class="filter-clear" type="button" (click)="activeFunctionalArea.set('')">
+              Clear
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Epic grid -->
+      @if (epics().length > 0) {
+        <div class="epic-grid">
+          @for (epic of epics(); track epic.key) {
+            <article class="epic-card">
+
+              <div class="epic-card-top">
+                <div class="epic-key-row">
+                  <span class="epic-key">{{ epic.key }}</span>
+                  <span class="epic-status" [attr.data-status]="epic.status">{{ epic.status }}</span>
+                </div>
+                <span class="epic-priority" [attr.data-priority]="epic.priority" [title]="epic.priority + ' priority'">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2L4 20h16L12 2z"/>
+                  </svg>
+                </span>
+              </div>
+
+              <h3 class="epic-title">{{ epic.title }}</h3>
+              <span class="epic-fa">{{ epic.functionalArea }}</span>
+              <p class="epic-description">{{ epic.description }}</p>
+
+              <div class="epic-labels">
+                @for (label of epic.labels; track label) {
+                  <span class="label">{{ label }}</span>
+                }
+              </div>
+
+              <div class="epic-progress">
+                <div class="progress-bar">
+                  <div class="progress-fill" [style.width.%]="progress(epic)" [attr.data-status]="epic.status"></div>
+                </div>
+                <span class="progress-text">{{ epic.storiesDone }} / {{ epic.storiesTotal }} stories</span>
+              </div>
+
+              <div class="epic-footer">
+                <div class="assignee">
+                  <div class="assignee-avatar">{{ epic.assignee.initials }}</div>
+                  <span class="assignee-name">{{ epic.assignee.name }}</span>
+                </div>
+                <span class="due-date" [class.due-date--overdue]="isOverdue(epic.dueDate)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                  {{ epic.dueDate | date:'MMM d, y' }}
+                </span>
+              </div>
+
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="empty">No epics match the selected filter.</div>
+      }
+
+    </div>
+  </main>
+</div>

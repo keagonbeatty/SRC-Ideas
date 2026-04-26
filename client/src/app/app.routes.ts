@@ -2,6 +2,8 @@ import { Routes } from '@angular/router';
 import { LoginComponent } from './features/auth/login/login';
 import { RegisterComponent } from './features/auth/register/register';
 import { HomeComponent } from './features/home/home';
+import { ReleaseNotesComponent } from './features/release-notes/release-notes';
+import { CurrentWorkComponent } from './features/current-work/current-work';
 import { SettingsComponent } from './features/settings/settings';
 import { SpacesComponent } from './features/settings/spaces/spaces';
 import { FunctionalAreasComponent } from './features/settings/functional-areas/functional-areas';
@@ -18,6 +20,8 @@ export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
   { path: 'home', component: HomeComponent, canActivate: [authGuard] },
+  { path: 'release-notes', component: ReleaseNotesComponent, canActivate: [authGuard] },
+  { path: 'current-work', component: CurrentWorkComponent, canActivate: [authGuard] },
   {
     path: 'settings',
     component: SettingsComponent,
