@@ -8,16 +8,52 @@
       <div class="page-header">
         <div>
           <h1 class="page-title">Current Work</h1>
-          <p class="page-sub">Open items in <strong>{{ space }}</strong></p>
+          <p class="page-sub">
+            @if (space()) { Open epics in <strong>{{ space() }}</strong> }
+            @else { Open epics from Jira }
+          </p>
         </div>
         <div class="jira-badge">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M11.975 1.747 6.018 7.704a.87.87 0 0 0 0 1.228l2.56 2.56a.87.87 0 0 0 1.228 0l2.17-2.17a.87.87 0 0 1 1.228 0l4.576 4.576a.87.87 0 0 0 1.228-1.228L13.2 7.094a.87.87 0 0 0-1.228 0l-2.17 2.17a.87.87 0 0 1-1.228 0L6.018 6.708a.29.29 0 0 1 0-.41l5.957-5.957a.29.29 0 0 1 .41 0l6.512 6.512a.87.87 0 0 0 1.228-1.228L13.613 0a.87.87 0 0 0-1.228 0l-.41.41Z"/>
             <path d="m12.025 22.253 5.957-5.957a.87.87 0 0 0 0-1.228l-2.56-2.56a.87.87 0 0 0-1.228 0l-2.17 2.17a.87.87 0 0 1-1.228 0L6.22 10.102a.87.87 0 0 0-1.228 1.228l5.808 5.808a.87.87 0 0 0 1.228 0l2.17-2.17a.87.87 0 0 1 1.228 0l2.556 2.557a.29.29 0 0 1 0 .41l-5.957 5.957a.29.29 0 0 1-.41 0l-6.512-6.512a.87.87 0 0 0-1.228 1.228l6.512 6.512a.87.87 0 0 0 1.228 0l.41-.41Z"/>
           </svg>
-          Jira — mock data
+          Jira
         </div>
       </div>
+
+      <!-- Loading -->
+      @if (loading()) {
+        <div class="state-placeholder">
+          <span class="state-spinner"></span>
+          Loading epics from Jira…
+        </div>
+      }
+
+      <!-- Error -->
+      @else if (error()) {
+        <div class="state-banner state-banner--error">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          {{ error() }}
+        </div>
+      }
+
+      <!-- Not configured -->
+      @else if (notConfigured()) {
+        <div class="state-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          <p>Jira is not connected.</p>
+          <a class="state-link" routerLink="/settings/connectors">Configure the connector →</a>
+        </div>
+      }
+
+      <!-- Filters + grid -->
+      @else {
 
       <!-- Filters -->
       <div class="filter-bar">
@@ -52,7 +88,7 @@
               (ngModelChange)="activeFunctionalArea.set($event)"
             >
               <option value="">All areas</option>
-              @for (fa of allFunctionalAreas; track fa) {
+              @for (fa of allFunctionalAreas(); track fa) {
                 <option [value]="fa">{{ fa }}</option>
               }
             </select>
@@ -123,6 +159,8 @@
       } @else {
         <div class="empty">No epics match the selected filter.</div>
       }
+
+      } <!-- end @else (configured) -->
 
     </div>
   </main>

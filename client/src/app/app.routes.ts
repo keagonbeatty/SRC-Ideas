@@ -14,6 +14,7 @@ import { PrioritizationComponent } from './features/settings/prioritization/prio
 import { authGuard } from './core/guards/auth.guard';
 import { adminGuard } from './core/guards/admin.guard';
 import { Champions } from './features/settings/champions/champions';
+import { ConnectorsComponent } from './features/settings/connectors/connectors';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -34,6 +35,7 @@ export const routes: Routes = [
       { path: 'migration', component: MigrationComponent, canActivate: [adminGuard] },
       { path: 'prioritization', component: PrioritizationComponent, canActivate: [adminGuard] },
       { path: 'champions', component: Champions, canActivate: [adminGuard] },
+      { path: 'connectors', component: ConnectorsComponent, canActivate: [adminGuard] },
     ],
   },
   { path: '**', redirectTo: 'home' },

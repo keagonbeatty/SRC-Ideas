@@ -15,6 +15,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<Vote>                 Votes                 => Set<Vote>();
     public DbSet<Comment>              Comments              => Set<Comment>();
     public DbSet<PrioritizationSession> PrioritizationSessions => Set<PrioritizationSession>();
+    public DbSet<JiraConfig>            JiraConfigs            => Set<JiraConfig>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

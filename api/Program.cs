@@ -58,6 +58,7 @@ builder.Services.AddCors(options =>
 // ── App services ──────────────────────────────────────────────────────────────
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<DataSeeder>();
+builder.Services.AddScoped<api.Jira.JiraApiService>();
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 

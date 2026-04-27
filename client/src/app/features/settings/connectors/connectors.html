@@ -1,0 +1,150 @@
+<div class="page-header">
+  <h1 class="page-title">Connectors</h1>
+  <p class="page-sub">Integrate with third-party tools to bring external data into the system.</p>
+</div>
+
+<!-- Jira connector card -->
+<div class="card">
+  <div class="connector-header">
+    <div class="connector-identity">
+      <div class="connector-logo">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M11.975 1.747 6.018 7.704a.87.87 0 0 0 0 1.228l2.56 2.56a.87.87 0 0 0 1.228 0l2.17-2.17a.87.87 0 0 1 1.228 0l4.576 4.576a.87.87 0 0 0 1.228-1.228L13.2 7.094a.87.87 0 0 0-1.228 0l-2.17 2.17a.87.87 0 0 1-1.228 0L6.018 6.708a.29.29 0 0 1 0-.41l5.957-5.957a.29.29 0 0 1 .41 0l6.512 6.512a.87.87 0 0 0 1.228-1.228L13.613 0a.87.87 0 0 0-1.228 0l-.41.41Z"/>
+          <path d="m12.025 22.253 5.957-5.957a.87.87 0 0 0 0-1.228l-2.56-2.56a.87.87 0 0 0-1.228 0l-2.17 2.17a.87.87 0 0 1-1.228 0L6.22 10.102a.87.87 0 0 0-1.228 1.228l5.808 5.808a.87.87 0 0 0 1.228 0l2.17-2.17a.87.87 0 0 1 1.228 0l2.556 2.557a.29.29 0 0 1 0 .41l-5.957 5.957a.29.29 0 0 1-.41 0l-6.512-6.512a.87.87 0 0 0-1.228 1.228l6.512 6.512a.87.87 0 0 0 1.228 0l.41-.41Z"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="connector-name">Jira</h2>
+        <p class="connector-desc">Sync open Epics from a Jira project to the Current Work page.</p>
+      </div>
+    </div>
+    <div class="connector-status-group">
+      @if (isSaved()) {
+        <span class="status-badge status-badge--connected">
+          <span class="status-dot"></span>
+          Connected
+        </span>
+        <button class="btn-disconnect" type="button" (click)="disconnect()">Disconnect</button>
+      } @else {
+        <span class="status-badge status-badge--idle">
+          <span class="status-dot"></span>
+          Not configured
+        </span>
+      }
+    </div>
+  </div>
+
+  <div class="connector-body">
+
+    <div class="field-grid">
+      <div class="field field--full">
+        <label class="field-label" for="jira-url">Server URL</label>
+        <input
+          id="jira-url"
+          class="field-input"
+          type="url"
+          placeholder="https://yourcompany.atlassian.net"
+          [(ngModel)]="serverUrl"
+          name="jiraUrl"
+        />
+        <span class="field-hint">Your Atlassian Cloud or Server base URL.</span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="jira-email">Email</label>
+        <input
+          id="jira-email"
+          class="field-input"
+          type="email"
+          placeholder="you@company.com"
+          [(ngModel)]="email"
+          name="jiraEmail"
+        />
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="jira-token">
+          API Token
+          <button class="toggle-token" type="button" (click)="showToken.update(v => !v)">
+            {{ showToken() ? 'Hide' : 'Show' }}
+          </button>
+        </label>
+        <input
+          id="jira-token"
+          class="field-input field-input--mono"
+          [type]="showToken() ? 'text' : 'password'"
+          placeholder="••••••••••••••••••••"
+          [(ngModel)]="apiToken"
+          name="jiraToken"
+          autocomplete="new-password"
+        />
+        <span class="field-hint">
+          Generate one at
+          <a class="field-link" href="https://id.atlassian.com/manage-profile/security/api-tokens" target="_blank" rel="noopener">
+            Atlassian account settings
+          </a>.
+        </span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="jira-project">Project Key</label>
+        <input
+          id="jira-project"
+          class="field-input field-input--mono"
+          type="text"
+          placeholder="ERP"
+          [(ngModel)]="projectKey"
+          name="jiraProject"
+          maxlength="10"
+        />
+        <span class="field-hint">The short key shown in Jira issue numbers, e.g. <code>ERP</code> for ERP-42.</span>
+      </div>
+    </div>
+
+    <!-- Test result banner -->
+    @if (testStatus() === 'success') {
+      <div class="test-result test-result--success">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        {{ testMessage() || 'Connection successful. Jira is reachable and credentials are valid.' }}
+      </div>
+    } @else if (testStatus() === 'error') {
+      <div class="test-result test-result--error">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        {{ testMessage() || 'Connection failed. Check your server URL, email, and API token.' }}
+      </div>
+    }
+
+    <div class="connector-actions">
+      <button
+        class="btn-test"
+        type="button"
+        [disabled]="!isConfigured || testStatus() === 'testing'"
+        (click)="testConnection()"
+      >
+        @if (testStatus() === 'testing') {
+          <span class="spinner"></span>
+          Testing…
+        } @else {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+          </svg>
+          Test Connection
+        }
+      </button>
+      <button
+        class="btn-save"
+        type="button"
+        [disabled]="!isConfigured"
+        (click)="save()"
+      >
+        Save
+      </button>
+    </div>
+
+  </div>
+</div>

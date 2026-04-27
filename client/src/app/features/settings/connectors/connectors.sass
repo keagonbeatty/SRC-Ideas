@@ -1,0 +1,282 @@
+@use '../settings-content' as *
+@use '../../../../styles/tokens' as *
+
++page-content
+
+// ── Connector card layout ────────────────────────────────────────────────────
+
+.connector-header
+  display: flex
+  align-items: flex-start
+  justify-content: space-between
+  gap: 1rem
+  padding: 1.25rem 1.25rem 0
+
+.connector-identity
+  display: flex
+  align-items: flex-start
+  gap: 1rem
+
+.connector-logo
+  width: 44px
+  height: 44px
+  border-radius: 10px
+  background: #0052cc
+  display: flex
+  align-items: center
+  justify-content: center
+  color: white
+  flex-shrink: 0
+
+  svg
+    width: 24px
+    height: 24px
+
+.connector-name
+  font-size: 1rem
+  font-weight: 700
+  color: $text
+  margin: 0 0 0.2rem
+
+.connector-desc
+  font-size: 0.8rem
+  color: $text-subtle
+  margin: 0
+
+.connector-status-group
+  display: flex
+  align-items: center
+  gap: 0.75rem
+  flex-shrink: 0
+
+// ── Status badge ─────────────────────────────────────────────────────────────
+
+.status-badge
+  display: inline-flex
+  align-items: center
+  gap: 0.4rem
+  padding: 0.25rem 0.7rem
+  border-radius: 20px
+  font-size: 0.75rem
+  font-weight: 600
+
+  &--connected
+    background: rgba(22, 163, 74, 0.1)
+    color: #15803d
+
+    .status-dot
+      background: #16a34a
+
+  &--idle
+    background: rgba(107, 114, 128, 0.1)
+    color: #6b7280
+
+    .status-dot
+      background: #9ca3af
+
+.status-dot
+  width: 7px
+  height: 7px
+  border-radius: 50%
+  flex-shrink: 0
+
+.btn-disconnect
+  padding: 0.3rem 0.75rem
+  border: 1px solid $border
+  border-radius: 7px
+  background: none
+  font-family: inherit
+  font-size: 0.775rem
+  font-weight: 500
+  color: $text-subtle
+  cursor: pointer
+  transition: color 0.15s, border-color 0.15s
+
+  &:hover
+    color: $error
+    border-color: rgba(192, 57, 43, 0.4)
+
+// ── Form body ────────────────────────────────────────────────────────────────
+
+.connector-body
+  padding: 1.25rem
+
+.field-grid
+  display: grid
+  grid-template-columns: 1fr 1fr
+  gap: 0.875rem
+  margin-bottom: 1rem
+
+.field
+  display: flex
+  flex-direction: column
+  gap: 0.35rem
+
+  &--full
+    grid-column: 1 / -1
+
+.field-label
+  display: flex
+  align-items: center
+  justify-content: space-between
+  font-size: 0.775rem
+  font-weight: 600
+  color: $text-subtle
+  text-transform: uppercase
+  letter-spacing: 0.04em
+
+.field-input
+  padding: 0.55rem 0.8rem
+  border: 1px solid $border
+  border-radius: 8px
+  background: $input-bg
+  font-family: inherit
+  font-size: 0.875rem
+  color: $text
+  transition: border-color 0.15s, box-shadow 0.15s
+  width: 100%
+  box-sizing: border-box
+
+  &::placeholder
+    color: $text-subtle
+
+  &:focus
+    outline: none
+    border-color: $accent
+    box-shadow: 0 0 0 3px rgba(71, 20, 1, 0.1)
+
+  &--mono
+    font-family: 'SF Mono', ui-monospace, monospace
+    font-size: 0.825rem
+    letter-spacing: 0.02em
+
+.field-hint
+  font-size: 0.72rem
+  color: $text-subtle
+
+  code
+    font-family: 'SF Mono', ui-monospace, monospace
+    background: rgba(71, 20, 1, 0.06)
+    padding: 0.1em 0.35em
+    border-radius: 4px
+
+.field-link
+  color: $accent
+  text-decoration: none
+
+  &:hover
+    text-decoration: underline
+
+.toggle-token
+  background: none
+  border: none
+  font-family: inherit
+  font-size: 0.7rem
+  font-weight: 600
+  color: $accent
+  cursor: pointer
+  text-transform: none
+  letter-spacing: 0
+  padding: 0
+
+  &:hover
+    text-decoration: underline
+
+// ── Test result banners ──────────────────────────────────────────────────────
+
+.test-result
+  display: flex
+  align-items: center
+  gap: 0.6rem
+  padding: 0.7rem 1rem
+  border-radius: 8px
+  font-size: 0.825rem
+  font-weight: 500
+  margin-bottom: 1rem
+
+  svg
+    width: 16px
+    height: 16px
+    flex-shrink: 0
+
+  &--success
+    background: rgba(22, 163, 74, 0.08)
+    border: 1px solid rgba(22, 163, 74, 0.2)
+    color: #15803d
+
+  &--error
+    background: $error-bg
+    border: 1px solid rgba(192, 57, 43, 0.2)
+    color: $error
+
+// ── Actions ──────────────────────────────────────────────────────────────────
+
+.connector-actions
+  display: flex
+  align-items: center
+  gap: 0.75rem
+
+.btn-test
+  display: inline-flex
+  align-items: center
+  gap: 0.45rem
+  padding: 0.5rem 1rem
+  border: 1px solid $border
+  border-radius: 8px
+  background: $surface
+  font-family: inherit
+  font-size: 0.825rem
+  font-weight: 500
+  color: $text-muted
+  cursor: pointer
+  transition: background 0.15s, border-color 0.15s, color 0.15s
+
+  svg
+    width: 14px
+    height: 14px
+
+  &:hover:not(:disabled)
+    background: rgba(71, 20, 1, 0.05)
+    border-color: rgba(71, 20, 1, 0.2)
+    color: $text
+
+  &:disabled
+    opacity: 0.45
+    cursor: default
+
+.btn-save
+  padding: 0.5rem 1.25rem
+  border: none
+  border-radius: 8px
+  background: linear-gradient(135deg, $accent, $accent-sec)
+  font-family: inherit
+  font-size: 0.825rem
+  font-weight: 600
+  color: white
+  cursor: pointer
+  transition: opacity 0.15s, transform 0.1s
+
+  &:hover:not(:disabled)
+    opacity: 0.9
+
+  &:active:not(:disabled)
+    transform: scale(0.97)
+
+  &:disabled
+    opacity: 0.4
+    cursor: default
+
+// ── Spinner ──────────────────────────────────────────────────────────────────
+
+.spinner
+  width: 13px
+  height: 13px
+  border: 2px solid rgba(71, 20, 1, 0.2)
+  border-top-color: $accent
+  border-radius: 50%
+  animation: spin 0.7s linear infinite
+  flex-shrink: 0
+
+@keyframes spin
+  to
+    transform: rotate(360deg)

@@ -3,21 +3,192 @@
 
   <main class="main">
     <div class="container">
+
+      <!-- Header -->
       <div class="page-header">
-        <h1 class="page-title">Release Notes</h1>
-        <p class="page-sub">Stay up to date on the latest changes and improvements.</p>
+        <div>
+          <h1 class="page-title">Release Notes</h1>
+          <p class="page-sub">Feature drops, process changes, and system improvements.</p>
+        </div>
+        @if (isAdmin) {
+          <button class="btn-create" (click)="openModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Create Release Note
+          </button>
+        }
       </div>
 
-      <div class="placeholder">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-          <polyline points="14 2 14 8 20 8"/>
-          <line x1="16" y1="13" x2="8" y2="13"/>
-          <line x1="16" y1="17" x2="8" y2="17"/>
-          <polyline points="10 9 9 9 8 9"/>
-        </svg>
-        <p>No release notes yet.</p>
+      <!-- Functional area slider -->
+      <div class="fa-slider-wrap">
+        <div class="fa-slider">
+          <button class="fa-pill" [class.fa-pill--active]="activeFA() === ''" (click)="activeFA.set('')">All</button>
+          @for (fa of functionalAreas; track fa) {
+            <button class="fa-pill" [class.fa-pill--active]="activeFA() === fa" (click)="activeFA.set(fa)">{{ fa }}</button>
+          }
+        </div>
       </div>
+
+      <!-- Notes feed -->
+      <div class="notes-feed">
+        @for (note of filteredNotes(); track note.id) {
+          <article class="note-card">
+            <div class="note-card-top">
+              <div class="note-badges">
+                <span class="badge-fa">{{ note.functionalArea }}</span>
+                @if (note.version) {
+                  <span class="badge-version">{{ note.version }}</span>
+                }
+              </div>
+              <span class="note-date">{{ note.postedAt | date:'MMMM d, y' }}</span>
+            </div>
+
+            <h2 class="note-title">{{ note.title }}</h2>
+
+            <div class="note-body">
+              @for (paragraph of note.body.split('\n\n'); track $index) {
+                <p>{{ paragraph }}</p>
+              }
+            </div>
+
+            @if (note.media.length > 0) {
+              <div class="note-media">
+                @for (item of note.media; track item.name) {
+                  @if (item.type === 'image') {
+                    <div class="media-item media-item--image">
+                      <img [src]="item.url" [alt]="item.name" loading="lazy" />
+                    </div>
+                  } @else {
+                    <div class="media-item media-item--video">
+                      @if (item.url) {
+                        <video [src]="item.url" controls></video>
+                      } @else {
+                        <div class="video-placeholder">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/>
+                          </svg>
+                          <span>{{ item.name }}</span>
+                        </div>
+                      }
+                    </div>
+                  }
+                }
+              </div>
+            }
+
+            <div class="note-footer">
+              <div class="note-author">
+                <div class="author-avatar">{{ note.postedBy.initials }}</div>
+                <span class="author-name">{{ note.postedBy.name }}</span>
+              </div>
+            </div>
+          </article>
+        }
+
+        @if (filteredNotes().length === 0) {
+          <div class="empty-state">No release notes for this area yet.</div>
+        }
+      </div>
+
     </div>
   </main>
 </div>
+
+<!-- Create Release Note Modal -->
+@if (modalOpen()) {
+  <div class="modal-overlay" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <h2 class="modal-title">Create Release Note</h2>
+        <button class="modal-close" type="button" (click)="closeModal()" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group form-group--grow">
+            <label class="form-label" for="rn-title">Title <span class="required">*</span></label>
+            <input id="rn-title" class="form-input" type="text" placeholder="e.g. Live Order Status Dashboard" [(ngModel)]="formTitle" name="rnTitle" />
+          </div>
+          <div class="form-group form-group--fixed">
+            <label class="form-label" for="rn-version">Version</label>
+            <input id="rn-version" class="form-input" type="text" placeholder="e.g. v2.4" [(ngModel)]="formVersion" name="rnVersion" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="rn-fa">Functional Area <span class="required">*</span></label>
+          <select id="rn-fa" class="form-select" [(ngModel)]="formFA" name="rnFA">
+            <option value="">Select an area…</option>
+            @for (fa of functionalAreas; track fa) {
+              <option [value]="fa">{{ fa }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="rn-body">Description <span class="required">*</span></label>
+          <textarea
+            id="rn-body"
+            class="form-textarea"
+            placeholder="Describe what was released, why it was built, and how to use it. Separate paragraphs with a blank line."
+            [(ngModel)]="formBody"
+            name="rnBody"
+            rows="8"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Attachments</label>
+          <label class="upload-zone" for="rn-media">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 16 12 12 8 16"/>
+              <line x1="12" y1="12" x2="12" y2="21"/>
+              <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+            </svg>
+            <span>Click to attach images or videos</span>
+            <span class="upload-hint">PNG, JPG, GIF, MP4, MOV</span>
+            <input id="rn-media" type="file" accept="image/*,video/*" multiple (change)="onFileSelect($event)" />
+          </label>
+
+          @if (formMedia().length > 0) {
+            <div class="media-preview-grid">
+              @for (item of formMedia(); track item.name; let i = $index) {
+                <div class="media-preview-item">
+                  @if (item.type === 'image') {
+                    <img [src]="item.url" [alt]="item.name" />
+                  } @else {
+                    <div class="video-thumb">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/>
+                      </svg>
+                    </div>
+                  }
+                  <span class="media-preview-name">{{ item.name }}</span>
+                  <button class="media-remove" type="button" (click)="removeMedia(i)" aria-label="Remove">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                  </button>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-cancel" type="button" (click)="closeModal()">Cancel</button>
+        <button class="btn-submit" type="button" [disabled]="!formValid" (click)="submitNote()">Post Release Note</button>
+      </div>
+
+    </div>
+  </div>
+}
