@@ -11,8 +11,8 @@ using api.Data;
 namespace api.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260425043806_AddUserProfileFields")]
-    partial class AddUserProfileFields
+    [Migration("20260427153023_ReleaseNotesUpdate")]
+    partial class ReleaseNotesUpdate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -175,7 +175,7 @@ namespace api.Migrations
                         .IsConcurrencyToken()
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("Division")
+                    b.Property<string>("DivisionId")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Email")
@@ -237,6 +237,8 @@ namespace api.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("DivisionId");
+
                     b.HasIndex("NormalizedEmail")
                         .HasDatabaseName("EmailIndex");
 
@@ -245,6 +247,32 @@ namespace api.Migrations
                         .HasDatabaseName("UserNameIndex");
 
                     b.ToTable("AspNetUsers", (string)null);
+                });
+
+            modelBuilder.Entity("api.Data.Champion", b =>
+                {
+                    b.Property<string>("DivisionId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SpaceId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FunctionalAreaId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("DivisionId", "SpaceId", "FunctionalAreaId");
+
+                    b.HasIndex("FunctionalAreaId");
+
+                    b.HasIndex("SpaceId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Champions");
                 });
 
             modelBuilder.Entity("api.Data.Comment", b =>
@@ -274,6 +302,20 @@ namespace api.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Comments");
+                });
+
+            modelBuilder.Entity("api.Data.Division", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Divisions");
                 });
 
             modelBuilder.Entity("api.Data.FunctionalArea", b =>
@@ -331,6 +373,65 @@ namespace api.Migrations
                     b.HasIndex("SubmittedById");
 
                     b.ToTable("Ideas");
+                });
+
+            modelBuilder.Entity("api.Data.JiraConfig", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ApiToken")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ProjectKey")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ServerUrl")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("JiraConfigs");
+                });
+
+            modelBuilder.Entity("api.Data.PrioritizationSession", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("EndedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("StartedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("StartedById")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("VotesPerUser")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StartedById");
+
+                    b.ToTable("PrioritizationSessions");
                 });
 
             modelBuilder.Entity("api.Data.RefreshToken", b =>
@@ -475,6 +576,51 @@ namespace api.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("api.Data.ApplicationUser", b =>
+                {
+                    b.HasOne("api.Data.Division", "Division")
+                        .WithMany()
+                        .HasForeignKey("DivisionId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Division");
+                });
+
+            modelBuilder.Entity("api.Data.Champion", b =>
+                {
+                    b.HasOne("api.Data.Division", "Division")
+                        .WithMany()
+                        .HasForeignKey("DivisionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("api.Data.FunctionalArea", "FunctionalArea")
+                        .WithMany()
+                        .HasForeignKey("FunctionalAreaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("api.Data.Space", "Space")
+                        .WithMany()
+                        .HasForeignKey("SpaceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("api.Data.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Division");
+
+                    b.Navigation("FunctionalArea");
+
+                    b.Navigation("Space");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("api.Data.Comment", b =>
                 {
                     b.HasOne("api.Data.Idea", "Idea")
@@ -519,6 +665,17 @@ namespace api.Migrations
                     b.Navigation("Space");
 
                     b.Navigation("SubmittedBy");
+                });
+
+            modelBuilder.Entity("api.Data.PrioritizationSession", b =>
+                {
+                    b.HasOne("api.Data.ApplicationUser", "StartedBy")
+                        .WithMany()
+                        .HasForeignKey("StartedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("StartedBy");
                 });
 
             modelBuilder.Entity("api.Data.RefreshToken", b =>

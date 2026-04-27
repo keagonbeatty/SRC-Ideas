@@ -52,9 +52,14 @@ public class JiraApiService(AppDbContext db)
         using var client = BuildClient(config);
 
         // 1. Fetch open epics
-        var epicUrl = $"{config.ServerUrl}/rest/api/3/search" +
-                      $"?jql=project={Uri.EscapeDataString(config.ProjectKey)}" +
-                      " AND issuetype=Epic AND statusCategory != Done" +
+        // var epicUrl = $"{config.ServerUrl}/rest/api/3/search/jql" +
+        //               $"?jql=project={Uri.EscapeDataString(config.ProjectKey)}" +
+        //               " AND issuetype=Epic AND statusCategory != Done" +
+        //               "&fields=summary,status,priority,assignee,duedate,labels,description" +
+        //               "&maxResults=50&orderBy=-created";
+
+        var epicUrl = $"{config.ServerUrl}/rest/api/3/search/jql" +
+                      $"?jql=issuetype=Epic AND statusCategory != Done" +
                       "&fields=summary,status,priority,assignee,duedate,labels,description" +
                       "&maxResults=50&orderBy=-created";
 
